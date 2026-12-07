@@ -4,12 +4,12 @@
 //! Do not edit by hand.
 
 #![allow(
-    deprecated,
-    clippy::all,
-    rustdoc::bare_urls,
-    rustdoc::broken_intra_doc_links,
-    rustdoc::invalid_html_tags,
-    rustdoc::invalid_rust_codeblocks
+deprecated,
+clippy::all,
+rustdoc::bare_urls,
+rustdoc::broken_intra_doc_links,
+rustdoc::invalid_html_tags,
+rustdoc::invalid_rust_codeblocks
 )]
 
 use serde::{Deserialize, Serialize};
@@ -22,732 +22,677 @@ pub const BASE_URL: &str = "https://api.bunny.net/mc";
 /// Authenticates with your account API key. Cheap to clone; clones share the connection pool.
 #[derive(Debug, Clone)]
 pub struct ContainersClient {
-    pub(crate) transport: crate::transport::Transport,
+pub(crate) transport: crate::transport::Transport,
 }
 
 impl ContainersClient {
-    /// Creates a client authenticated with your account API key.
-    pub fn new(api_key: &str) -> crate::Result<Self> {
-        Self::with_config(api_key, crate::Config::default())
-    }
+/// Creates a client authenticated with your account API key.
+pub fn new(api_key: &str) -> crate::Result<Self> {
+Self::with_config(api_key, crate::Config::default())
+}
 
-    /// Like [`ContainersClient::new`], with custom settings.
-    pub fn with_config(api_key: &str, config: crate::Config) -> crate::Result<Self> {
-        Ok(Self {
-            transport: crate::transport::Transport::new(api_key, BASE_URL, config)?,
-        })
-    }
+/// Like [`ContainersClient::new`], with custom settings.
+pub fn with_config(api_key: &str, config: crate::Config) -> crate::Result<Self> {
+Ok(Self { transport: crate::transport::Transport::new(api_key, BASE_URL, config)? })
+}
 
     /// Deploy Application
     ///
     /// Deploys an application, making it active and running.
     ///
+    /// Scoped API key permission:
+    ///
+    /// - `MagicContainers.Update`
+    ///
     /// `POST /apps/{appId}/deploy`
     pub async fn deploy_application(&self, app_id: &str) -> crate::Result<()> {
-        let request = self.transport.request(
-            reqwest::Method::POST,
-            &format!("/apps/{}/deploy", crate::transport::segment(app_id)),
-        );
-        self.transport.empty(request).await
-    }
+let request = self.transport.request(reqwest::Method::POST, &format!("/apps/{}/deploy", crate::transport::segment(app_id)));
+self.transport.empty(request).await
+}
 
     /// Undeploy Application
     ///
     /// Undeploys an application, stopping all running instances.
     ///
+    /// Scoped API key permission:
+    ///
+    /// - `MagicContainers.Update`
+    ///
     /// `POST /apps/{appId}/undeploy`
     pub async fn undeploy_application(&self, app_id: &str) -> crate::Result<()> {
-        let request = self.transport.request(
-            reqwest::Method::POST,
-            &format!("/apps/{}/undeploy", crate::transport::segment(app_id)),
-        );
-        self.transport.empty(request).await
-    }
+let request = self.transport.request(reqwest::Method::POST, &format!("/apps/{}/undeploy", crate::transport::segment(app_id)));
+self.transport.empty(request).await
+}
 
     /// Get Application Statistics
     ///
     /// Retrieves historical statistics for an application including CPU, RAM, traffic, latency, and volume usage over a specified time period.
     ///
+    /// Scoped API key permission:
+    ///
+    /// - `MagicContainers.Statistics`
+    ///
     /// Returns: Application statistics was successfully retrieved.
     ///
     /// `GET /apps/{appId}/statistics`
     #[deprecated(note = "deprecated by bunny.net")]
-    pub async fn get_application_statistics(
-        &self,
-        app_id: &str,
-        query: &GetApplicationStatisticsQuery,
-    ) -> crate::Result<Statistics> {
-        let request = self.transport.request_with_query(
-            reqwest::Method::GET,
-            &format!("/apps/{}/statistics", crate::transport::segment(app_id)),
-            query,
-        )?;
-        self.transport.json(request).await
-    }
+    pub async fn get_application_statistics(&self, app_id: &str, query: &GetApplicationStatisticsQuery) -> crate::Result<Statistics> {
+let request = self.transport.request_with_query(reqwest::Method::GET, &format!("/apps/{}/statistics", crate::transport::segment(app_id)), query)?;
+self.transport.json(request).await
+}
 
     /// Get Application Statistics Charts
     ///
     /// Retrieves historical charts for an application over a specified time period: CPU, RAM, traffic and ephemeral storage usage and limit per pod with the pod's region, instances in total and per region, active regions, usage and capacity per volume with the volume's region and pods, and the rolling updates of the period per region.
     ///
+    /// Scoped API key permission:
+    ///
+    /// - `MagicContainers.Statistics`
+    ///
     /// Returns: Application statistics charts were successfully retrieved.
     ///
     /// `GET /apps/{appId}/statistics/charts`
-    pub async fn get_application_statistics_charts(
-        &self,
-        app_id: &str,
-        query: &GetApplicationStatisticsChartsQuery,
-    ) -> crate::Result<StatisticsCharts> {
-        let request = self.transport.request_with_query(
-            reqwest::Method::GET,
-            &format!(
-                "/apps/{}/statistics/charts",
-                crate::transport::segment(app_id)
-            ),
-            query,
-        )?;
-        self.transport.json(request).await
-    }
+    pub async fn get_application_statistics_charts(&self, app_id: &str, query: &GetApplicationStatisticsChartsQuery) -> crate::Result<StatisticsCharts> {
+let request = self.transport.request_with_query(reqwest::Method::GET, &format!("/apps/{}/statistics/charts", crate::transport::segment(app_id)), query)?;
+self.transport.json(request).await
+}
 
     /// Get Application Usage Summary
     ///
     /// Retrieves usage summary for an application including latency, volume size, monthly cost, and status information.
     ///
+    /// Scoped API key permission:
+    ///
+    /// - `MagicContainers.Statistics`
+    ///
     /// Returns: Application usage summary was successfully retrieved.
     ///
     /// `GET /apps/{appId}/summary`
     pub async fn get_application_usage_summary(&self, app_id: &str) -> crate::Result<UsageSummary> {
-        let request = self.transport.request(
-            reqwest::Method::GET,
-            &format!("/apps/{}/summary", crate::transport::segment(app_id)),
-        );
-        self.transport.json(request).await
-    }
+let request = self.transport.request(reqwest::Method::GET, &format!("/apps/{}/summary", crate::transport::segment(app_id)));
+self.transport.json(request).await
+}
 
     /// Get Application Overview
     ///
     /// Retrieves comprehensive status overview for an application including latency, CPU/RAM usage, active instances, regions, and cost information.
     ///
+    /// Scoped API key permissions (any one of):
+    ///
+    /// - `MagicContainers.Update`
+    /// - `MagicContainers.Read`
+    ///
     /// Returns: Application status overview was successfully retrieved.
     ///
     /// `GET /apps/{appId}/overview`
     pub async fn get_application_overview(&self, app_id: &str) -> crate::Result<Overview> {
-        let request = self.transport.request(
-            reqwest::Method::GET,
-            &format!("/apps/{}/overview", crate::transport::segment(app_id)),
-        );
-        self.transport.json(request).await
-    }
+let request = self.transport.request(reqwest::Method::GET, &format!("/apps/{}/overview", crate::transport::segment(app_id)));
+self.transport.json(request).await
+}
 
     /// List Applications
     ///
     /// Lists all applications for the authenticated user with their current status.
     ///
+    /// Scoped API key permissions (any one of):
+    ///
+    /// - `MagicContainers.Update`
+    /// - `MagicContainers.Read`
+    ///
     /// Returns: Applications list retrieved successfully.
     ///
     /// `GET /apps`
-    pub async fn list_applications(
-        &self,
-        query: &ListApplicationsQuery,
-    ) -> crate::Result<ListApplicationsResponse> {
-        let request = self
-            .transport
-            .request_with_query(reqwest::Method::GET, "/apps", query)?;
-        self.transport.json(request).await
-    }
+    pub async fn list_applications(&self, query: &ListApplicationsQuery) -> crate::Result<ListApplicationsResponse> {
+let request = self.transport.request_with_query(reqwest::Method::GET, "/apps", query)?;
+self.transport.json(request).await
+}
 
     /// Add Application
     ///
     /// Creates a new application with the specified configuration including containers, volumes, region settings, and autoscaling.
     ///
+    /// Scoped API key permission:
+    ///
+    /// - `MagicContainers.Create`
+    ///
     /// Returns: Application was successfully created.
     ///
     /// `POST /apps`
-    pub async fn add_application(
-        &self,
-        body: &AddApplicationRequest,
-    ) -> crate::Result<AddApplicationResponse> {
-        let request = self
-            .transport
-            .request(reqwest::Method::POST, "/apps")
-            .json(body);
-        self.transport.json(request).await
-    }
+    pub async fn add_application(&self, body: &AddApplicationRequest) -> crate::Result<AddApplicationResponse> {
+let request = self.transport.request(reqwest::Method::POST, "/apps").json(body);
+self.transport.json(request).await
+}
 
     /// Get application
     ///
+    /// Scoped API key permissions (any one of):
+    ///
+    /// - `MagicContainers.Update`
+    /// - `MagicContainers.Read`
+    ///
     /// `GET /apps/{appId}`
     pub async fn get_application(&self, app_id: &str) -> crate::Result<Application> {
-        let request = self.transport.request(
-            reqwest::Method::GET,
-            &format!("/apps/{}", crate::transport::segment(app_id)),
-        );
-        self.transport.json(request).await
-    }
+let request = self.transport.request(reqwest::Method::GET, &format!("/apps/{}", crate::transport::segment(app_id)));
+self.transport.json(request).await
+}
 
     /// Update Application
     ///
     /// Updates an existing application with full replacement of all configuration fields.
     ///
+    /// Scoped API key permission:
+    ///
+    /// - `MagicContainers.Update`
+    ///
     /// Returns: Application was successfully updated.
     ///
     /// `PUT /apps/{appId}`
-    pub async fn update_application(
-        &self,
-        app_id: &str,
-        body: &AddApplicationRequest,
-    ) -> crate::Result<AddApplicationResponse> {
-        let request = self
-            .transport
-            .request(
-                reqwest::Method::PUT,
-                &format!("/apps/{}", crate::transport::segment(app_id)),
-            )
-            .json(body);
-        self.transport.json(request).await
-    }
+    pub async fn update_application(&self, app_id: &str, body: &AddApplicationRequest) -> crate::Result<AddApplicationResponse> {
+let request = self.transport.request(reqwest::Method::PUT, &format!("/apps/{}", crate::transport::segment(app_id))).json(body);
+self.transport.json(request).await
+}
 
     /// Delete Application
     ///
     /// Marks the application for deletion and enqueues cleanup of all associated resources. Returns immediately; deletion is processed asynchronously.
     ///
+    /// Scoped API key permission:
+    ///
+    /// - `MagicContainers.Delete`
+    ///
     /// `DELETE /apps/{appId}`
     pub async fn delete_application(&self, app_id: &str) -> crate::Result<()> {
-        let request = self.transport.request(
-            reqwest::Method::DELETE,
-            &format!("/apps/{}", crate::transport::segment(app_id)),
-        );
-        self.transport.empty(request).await
-    }
+let request = self.transport.request(reqwest::Method::DELETE, &format!("/apps/{}", crate::transport::segment(app_id)));
+self.transport.empty(request).await
+}
 
     /// Patch Application
     ///
     /// Partially updates an existing application using JSON Merge Patch semantics. Only provided fields will be updated; existing fields not included in the request will remain unchanged. For arrays (containers, volumes, endpoints), items with matching IDs will be updated, items without IDs will be added as new, and items not included will be deleted.
     ///
+    /// Scoped API key permission:
+    ///
+    /// - `MagicContainers.Update`
+    ///
     /// Returns: Application was successfully updated.
     ///
     /// `PATCH /apps/{appId}`
-    pub async fn patch_application(
-        &self,
-        app_id: &str,
-        body: &PatchApplicationRequest,
-    ) -> crate::Result<AddApplicationResponse> {
-        let request = self
-            .transport
-            .request(
-                reqwest::Method::PATCH,
-                &format!("/apps/{}", crate::transport::segment(app_id)),
-            )
-            .json(body);
-        self.transport.json(request).await
-    }
+    pub async fn patch_application(&self, app_id: &str, body: &PatchApplicationRequest) -> crate::Result<AddApplicationResponse> {
+let request = self.transport.request(reqwest::Method::PATCH, &format!("/apps/{}", crate::transport::segment(app_id))).json(body);
+self.transport.json(request).await
+}
 
     /// Restart Application
     ///
     /// Triggers a restart of all pods for the specified application.
     ///
+    /// Scoped API key permission:
+    ///
+    /// - `MagicContainers.Update`
+    ///
     /// `POST /apps/{appId}/restart`
     pub async fn restart_application(&self, app_id: &str) -> crate::Result<()> {
-        let request = self.transport.request(
-            reqwest::Method::POST,
-            &format!("/apps/{}/restart", crate::transport::segment(app_id)),
-        );
-        self.transport.empty(request).await
-    }
+let request = self.transport.request(reqwest::Method::POST, &format!("/apps/{}/restart", crate::transport::segment(app_id)));
+self.transport.empty(request).await
+}
+
+    /// Get application log label values
+    ///
+    /// Scoped API key permission:
+    ///
+    /// - `MagicContainers.Logs`
+    ///
+    /// Returns: Label values retrieved successfully.
+    ///
+    /// `GET /apps/{appId}/logs/labels/{labelId}`
+    pub async fn get_application_log_label_values(&self, app_id: &str, label_id: &str, query: &GetApplicationLogLabelValuesQuery) -> crate::Result<GetApplicationLogLabelValuesResponse> {
+let request = self.transport.request_with_query(reqwest::Method::GET, &format!("/apps/{}/logs/labels/{}", crate::transport::segment(app_id), crate::transport::segment(label_id)), query)?;
+self.transport.json(request).await
+}
+
+    /// Get application logs
+    ///
+    /// Scoped API key permission:
+    ///
+    /// - `MagicContainers.Logs`
+    ///
+    /// `GET /apps/{appId}/logs`
+    pub async fn get_application_logs(&self, app_id: &str, query: &GetApplicationLogsQuery) -> crate::Result<SearchApplicationLogsResponse> {
+let request = self.transport.request_with_query(reqwest::Method::GET, &format!("/apps/{}/logs", crate::transport::segment(app_id)), query)?;
+self.transport.json(request).await
+}
+
+    /// List application log labels
+    ///
+    /// Scoped API key permission:
+    ///
+    /// - `MagicContainers.Logs`
+    ///
+    /// `GET /apps/{appId}/logs/labels`
+    pub async fn list_application_log_labels(&self, app_id: &str) -> crate::Result<ListApplicationLogLabelsResponse> {
+let request = self.transport.request(reqwest::Method::GET, &format!("/apps/{}/logs/labels", crate::transport::segment(app_id)));
+self.transport.json(request).await
+}
+
+    /// Request Container Exec Session
+    ///
+    /// Returns a WebSocket URL to open an interactive exec session in a running container.
+    ///
+    /// Scoped API key permission:
+    ///
+    /// - `MagicContainers.Update`
+    ///
+    /// `POST /apps/{appId}/exec`
+    pub async fn request_container_exec_session(&self, app_id: &str, body: &ExecSessionRequest) -> crate::Result<ExecSessionResponse> {
+let request = self.transport.request(reqwest::Method::POST, &format!("/apps/{}/exec", crate::transport::segment(app_id))).json(body);
+self.transport.json(request).await
+}
 
     /// Get Application Autoscaling
     ///
     /// Retrieves the current autoscaling settings for an application, including minimum and maximum replica counts.
     ///
+    /// Scoped API key permissions (any one of):
+    ///
+    /// - `MagicContainers.Update`
+    /// - `MagicContainers.Read`
+    ///
     /// Returns: Autoscaling settings retrieved successfully.
     ///
     /// `GET /apps/{appId}/autoscaling`
-    pub async fn get_application_autoscaling(
-        &self,
-        app_id: &str,
-    ) -> crate::Result<AutoscalingSettings> {
-        let request = self.transport.request(
-            reqwest::Method::GET,
-            &format!("/apps/{}/autoscaling", crate::transport::segment(app_id)),
-        );
-        self.transport.json(request).await
-    }
+    pub async fn get_application_autoscaling(&self, app_id: &str) -> crate::Result<AutoscalingSettings> {
+let request = self.transport.request(reqwest::Method::GET, &format!("/apps/{}/autoscaling", crate::transport::segment(app_id)));
+self.transport.json(request).await
+}
 
     /// Update Application Autoscaling
     ///
     /// Updates the autoscaling settings for an application, including minimum and maximum replica counts.
     ///
+    /// Scoped API key permission:
+    ///
+    /// - `MagicContainers.Update`
+    ///
     /// `PUT /apps/{appId}/autoscaling`
-    pub async fn update_application_autoscaling(
-        &self,
-        app_id: &str,
-        body: &AutoscalingSettings,
-    ) -> crate::Result<()> {
-        let request = self
-            .transport
-            .request(
-                reqwest::Method::PUT,
-                &format!("/apps/{}/autoscaling", crate::transport::segment(app_id)),
-            )
-            .json(body);
-        self.transport.empty(request).await
-    }
+    pub async fn update_application_autoscaling(&self, app_id: &str, body: &AutoscalingSettings) -> crate::Result<()> {
+let request = self.transport.request(reqwest::Method::PUT, &format!("/apps/{}/autoscaling", crate::transport::segment(app_id))).json(body);
+self.transport.empty(request).await
+}
 
     /// List Container Registries
     ///
     /// Lists all container registries configured for the authenticated user.
     ///
+    /// Scoped API key permissions (any one of):
+    ///
+    /// - `MagicContainers.Update`
+    /// - `MagicContainers.Read`
+    ///
     /// Returns: Container registries were successfully retrieved.
     ///
     /// `GET /registries`
-    pub async fn list_container_registries(
-        &self,
-    ) -> crate::Result<ListContainerRegistriesResponse> {
-        let request = self.transport.request(reqwest::Method::GET, "/registries");
-        self.transport.json(request).await
-    }
+    pub async fn list_container_registries(&self) -> crate::Result<ListContainerRegistriesResponse> {
+let request = self.transport.request(reqwest::Method::GET, "/registries");
+self.transport.json(request).await
+}
 
     /// Add container registry
     ///
     /// Add a container registry for user.
     ///
+    /// Scoped API key permission:
+    ///
+    /// - `MagicContainers.Update`
+    ///
     /// Returns: Container registry was successfully added.
     ///
     /// `POST /registries`
-    pub async fn add_container_registry(
-        &self,
-        body: &ContainerRegistryRequest,
-    ) -> crate::Result<SaveContainerRegistryResult> {
-        let request = self
-            .transport
-            .request(reqwest::Method::POST, "/registries")
-            .json(body);
-        self.transport.json(request).await
-    }
+    pub async fn add_container_registry(&self, body: &ContainerRegistryRequest) -> crate::Result<SaveContainerRegistryResult> {
+let request = self.transport.request(reqwest::Method::POST, "/registries").json(body);
+self.transport.json(request).await
+}
 
     /// Search Public Container Images
     ///
     /// Searches for public container images in a registry by prefix.
     ///
+    /// Scoped API key permissions (any one of):
+    ///
+    /// - `MagicContainers.Update`
+    /// - `MagicContainers.Read`
+    ///
     /// Returns: Public images were successfully retrieved.
     ///
     /// `POST /registries/public-images/search`
-    pub async fn search_for_public_container_images(
-        &self,
-        body: &SearchPublicContainerImagesRequest,
-    ) -> crate::Result<Vec<ContainerImage>> {
-        let request = self
-            .transport
-            .request(reqwest::Method::POST, "/registries/public-images/search")
-            .json(body);
-        self.transport.json(request).await
-    }
+    pub async fn search_for_public_container_images(&self, body: &SearchPublicContainerImagesRequest) -> crate::Result<Vec<ContainerImage>> {
+let request = self.transport.request(reqwest::Method::POST, "/registries/public-images/search").json(body);
+self.transport.json(request).await
+}
 
     /// List Container Images
     ///
     /// Lists all container images available in a private registry.
     ///
+    /// Scoped API key permissions (any one of):
+    ///
+    /// - `MagicContainers.Update`
+    /// - `MagicContainers.Read`
+    ///
     /// Returns: Container images were successfully retrieved.
     ///
     /// `POST /registries/images`
-    pub async fn list_container_images(
-        &self,
-        body: &ListContainerImagesRequest,
-    ) -> crate::Result<Vec<ContainerImage>> {
-        let request = self
-            .transport
-            .request(reqwest::Method::POST, "/registries/images")
-            .json(body);
-        self.transport.json(request).await
-    }
+    pub async fn list_container_images(&self, body: &ListContainerImagesRequest) -> crate::Result<Vec<ContainerImage>> {
+let request = self.transport.request(reqwest::Method::POST, "/registries/images").json(body);
+self.transport.json(request).await
+}
 
     /// Get Container Registry
     ///
     /// Retrieves a specific container registry by its ID.
     ///
+    /// Scoped API key permissions (any one of):
+    ///
+    /// - `MagicContainers.Update`
+    /// - `MagicContainers.Read`
+    ///
     /// Returns: Container registry was successfully retrieved.
     ///
     /// `GET /registries/{registryId}`
-    pub async fn get_container_registry(
-        &self,
-        registry_id: i64,
-    ) -> crate::Result<ContainerRegistry> {
-        let request = self.transport.request(
-            reqwest::Method::GET,
-            &format!("/registries/{}", crate::transport::segment(registry_id)),
-        );
-        self.transport.json(request).await
-    }
+    pub async fn get_container_registry(&self, registry_id: i64) -> crate::Result<ContainerRegistry> {
+let request = self.transport.request(reqwest::Method::GET, &format!("/registries/{}", crate::transport::segment(registry_id)));
+self.transport.json(request).await
+}
 
     /// Update Container Registry
     ///
     /// Updates an existing container registry configuration including credentials.
     ///
+    /// Scoped API key permission:
+    ///
+    /// - `MagicContainers.Update`
+    ///
     /// Returns: Container registry was successfully updated.
     ///
     /// `PUT /registries/{registryId}`
-    pub async fn update_container_registry(
-        &self,
-        registry_id: i64,
-        body: &ContainerRegistryRequest,
-    ) -> crate::Result<SaveContainerRegistryResult> {
-        let request = self
-            .transport
-            .request(
-                reqwest::Method::PUT,
-                &format!("/registries/{}", crate::transport::segment(registry_id)),
-            )
-            .json(body);
-        self.transport.json(request).await
-    }
+    pub async fn update_container_registry(&self, registry_id: i64, body: &ContainerRegistryRequest) -> crate::Result<SaveContainerRegistryResult> {
+let request = self.transport.request(reqwest::Method::PUT, &format!("/registries/{}", crate::transport::segment(registry_id))).json(body);
+self.transport.json(request).await
+}
 
     /// Delete Container Registry
     ///
     /// Deletes a container registry. Returns an error if the registry is currently in use by any applications.
     ///
+    /// Scoped API key permission:
+    ///
+    /// - `MagicContainers.Update`
+    ///
     /// Returns: Container registry was deleted or conflict returned.
     ///
     /// `DELETE /registries/{registryId}`
-    pub async fn delete_container_registry(
-        &self,
-        registry_id: i64,
-    ) -> crate::Result<RemoveContainerRegistryResult> {
-        let request = self.transport.request(
-            reqwest::Method::DELETE,
-            &format!("/registries/{}", crate::transport::segment(registry_id)),
-        );
-        self.transport.json(request).await
-    }
+    pub async fn delete_container_registry(&self, registry_id: i64) -> crate::Result<RemoveContainerRegistryResult> {
+let request = self.transport.request(reqwest::Method::DELETE, &format!("/registries/{}", crate::transport::segment(registry_id)));
+self.transport.json(request).await
+}
 
     /// List Container Image Tags
     ///
     /// Lists all available tags for a specific container image.
     ///
+    /// Scoped API key permissions (any one of):
+    ///
+    /// - `MagicContainers.Update`
+    /// - `MagicContainers.Read`
+    ///
     /// Returns: Container image tags were successfully retrieved.
     ///
     /// `POST /registries/tags`
-    pub async fn list_container_image_tags(
-        &self,
-        body: &ListContainerImageTagsRequest,
-    ) -> crate::Result<Vec<ContainerImageTag>> {
-        let request = self
-            .transport
-            .request(reqwest::Method::POST, "/registries/tags")
-            .json(body);
-        self.transport.json(request).await
-    }
+    pub async fn list_container_image_tags(&self, body: &ListContainerImageTagsRequest) -> crate::Result<Vec<ContainerImageTag>> {
+let request = self.transport.request(reqwest::Method::POST, "/registries/tags").json(body);
+self.transport.json(request).await
+}
 
     /// List Container Image Tags Page
     ///
     /// Lists one page of the tags of a container image, in the order the registry returns them (newest first for Docker Hub images whose tags the registry can't list in time). The response cursor is the cursor of the next page; it is empty on the last page.
     ///
+    /// Scoped API key permissions (any one of):
+    ///
+    /// - `MagicContainers.Update`
+    /// - `MagicContainers.Read`
+    ///
     /// Returns: The page of container image tags was successfully retrieved.
     ///
     /// `POST /registries/tags/paged`
-    pub async fn list_container_image_tags_page(
-        &self,
-        body: &ListContainerImageTagsPageRequest,
-    ) -> crate::Result<ListContainerImageTagsPageResponse> {
-        let request = self
-            .transport
-            .request(reqwest::Method::POST, "/registries/tags/paged")
-            .json(body);
-        self.transport.json(request).await
-    }
+    pub async fn list_container_image_tags_page(&self, body: &ListContainerImageTagsPageRequest) -> crate::Result<ListContainerImageTagsPageResponse> {
+let request = self.transport.request(reqwest::Method::POST, "/registries/tags/paged").json(body);
+self.transport.json(request).await
+}
 
     /// Get Image Config
     ///
     /// Retrieves endpoint and volume suggestions for a container image from a registry.
     ///
+    /// Scoped API key permissions (any one of):
+    ///
+    /// - `MagicContainers.Update`
+    /// - `MagicContainers.Read`
+    ///
     /// Returns: Image configuration was successfully retrieved.
     ///
     /// `POST /registries/image-config`
-    pub async fn get_image_config(
-        &self,
-        body: &ListContainerImageExposedPortsRequest,
-    ) -> crate::Result<ImageConfig> {
-        let request = self
-            .transport
-            .request(reqwest::Method::POST, "/registries/image-config")
-            .json(body);
-        self.transport.json(request).await
-    }
+    pub async fn get_image_config(&self, body: &ListContainerImageExposedPortsRequest) -> crate::Result<ImageConfig> {
+let request = self.transport.request(reqwest::Method::POST, "/registries/image-config").json(body);
+self.transport.json(request).await
+}
 
     /// Get Container Image Digest
     ///
     /// Retrieves the digest information for a specific container image tag.
     ///
+    /// Scoped API key permissions (any one of):
+    ///
+    /// - `MagicContainers.Update`
+    /// - `MagicContainers.Read`
+    ///
     /// Returns: Container image tag digest was successfully retrieved.
     ///
     /// `POST /registries/digest`
-    pub async fn get_container_image_tag_digest(
-        &self,
-        body: &GetContainerImageDigestByTagRequest,
-    ) -> crate::Result<ImageTagInfo> {
-        let request = self
-            .transport
-            .request(reqwest::Method::POST, "/registries/digest")
-            .json(body);
-        self.transport.json(request).await
-    }
+    pub async fn get_container_image_tag_digest(&self, body: &GetContainerImageDigestByTagRequest) -> crate::Result<ImageTagInfo> {
+let request = self.transport.request(reqwest::Method::POST, "/registries/digest").json(body);
+self.transport.json(request).await
+}
 
     /// Get Container Config Suggestions
     ///
     /// Gets recommended configuration for a container image including endpoint configurations and environment variables.
     ///
+    /// Scoped API key permissions (any one of):
+    ///
+    /// - `MagicContainers.Update`
+    /// - `MagicContainers.Read`
+    ///
     /// Returns: Configuration suggestions were successfully retrieved.
     ///
     /// `POST /registries/config-suggestions`
-    pub async fn get_container_config_suggestions(
-        &self,
-        body: &GetContainerConfigSuggestionsRequest,
-    ) -> crate::Result<ContainerConfigSuggestions> {
-        let request = self
-            .transport
-            .request(reqwest::Method::POST, "/registries/config-suggestions")
-            .json(body);
-        self.transport.json(request).await
-    }
+    pub async fn get_container_config_suggestions(&self, body: &GetContainerConfigSuggestionsRequest) -> crate::Result<ContainerConfigSuggestions> {
+let request = self.transport.request(reqwest::Method::POST, "/registries/config-suggestions").json(body);
+self.transport.json(request).await
+}
 
     /// Find Container Image
     ///
     /// Parses an image reference like "ghcr.io/owner/app:v1" or "owner/app" and checks whether the image tag exists in the selected registries of the user (only those of the reference's host when it has one). A reference without a tag finds nothing, not even "latest": the image's tags are suggested instead. Returns every registry that has the image tag with its id, hostname, the image namespace, name, tag and digest, and how each searched registry answered: found, not found, unauthorized (its credentials are refused) or unavailable. When none has it, suggests the image's tags from the registries that have the image, and images with a similar name.
     ///
+    /// Scoped API key permissions (any one of):
+    ///
+    /// - `MagicContainers.Update`
+    /// - `MagicContainers.Read`
+    ///
     /// Returns: The registries were searched: every one that has the image tag is listed (none when it was found nowhere), with how each searched registry answered.
     ///
     /// `POST /registries/images/find`
-    pub async fn find_container_image(
-        &self,
-        body: &FindContainerImageRequest,
-    ) -> crate::Result<FindContainerImageResponse> {
-        let request = self
-            .transport
-            .request(reqwest::Method::POST, "/registries/images/find")
-            .json(body);
-        self.transport.json(request).await
-    }
+    pub async fn find_container_image(&self, body: &FindContainerImageRequest) -> crate::Result<FindContainerImageResponse> {
+let request = self.transport.request(reqwest::Method::POST, "/registries/images/find").json(body);
+self.transport.json(request).await
+}
 
     /// Set Container Environment Variables
     ///
     /// Replaces all environment variables for a container template. All existing environment variables will be removed and replaced with the provided set.
     ///
+    /// Scoped API key permission:
+    ///
+    /// - `MagicContainers.Update`
+    ///
     /// Returns: Environment variables were successfully replaced.
     ///
     /// `PUT /apps/{appId}/containers/{containerId}/env`
-    pub async fn set_container_environment_variables(
-        &self,
-        app_id: &str,
-        container_id: &str,
-        body: &std::collections::HashMap<String, String>,
-    ) -> crate::Result<ContainerTemplate> {
-        let request = self
-            .transport
-            .request(
-                reqwest::Method::PUT,
-                &format!(
-                    "/apps/{}/containers/{}/env",
-                    crate::transport::segment(app_id),
-                    crate::transport::segment(container_id)
-                ),
-            )
-            .json(body);
-        self.transport.json(request).await
-    }
+    pub async fn set_container_environment_variables(&self, app_id: &str, container_id: &str, body: &std::collections::HashMap<String, String>) -> crate::Result<ContainerTemplate> {
+let request = self.transport.request(reqwest::Method::PUT, &format!("/apps/{}/containers/{}/env", crate::transport::segment(app_id), crate::transport::segment(container_id))).json(body);
+self.transport.json(request).await
+}
 
     /// Get Container Template
     ///
     /// Gets a container template within an application.
     ///
+    /// Scoped API key permissions (any one of):
+    ///
+    /// - `MagicContainers.Update`
+    /// - `MagicContainers.Read`
+    ///
     /// Returns: Container template retrieved successfully.
     ///
     /// `GET /apps/{appId}/containers/{containerId}`
-    pub async fn get_application_container_template(
-        &self,
-        app_id: &str,
-        container_id: &str,
-    ) -> crate::Result<ContainerTemplate> {
-        let request = self.transport.request(
-            reqwest::Method::GET,
-            &format!(
-                "/apps/{}/containers/{}",
-                crate::transport::segment(app_id),
-                crate::transport::segment(container_id)
-            ),
-        );
-        self.transport.json(request).await
-    }
+    pub async fn get_application_container_template(&self, app_id: &str, container_id: &str) -> crate::Result<ContainerTemplate> {
+let request = self.transport.request(reqwest::Method::GET, &format!("/apps/{}/containers/{}", crate::transport::segment(app_id), crate::transport::segment(container_id)));
+self.transport.json(request).await
+}
 
     /// Delete Container Template
     ///
     /// Deletes a container template from an application.
     ///
+    /// Scoped API key permission:
+    ///
+    /// - `MagicContainers.Update`
+    ///
     /// `DELETE /apps/{appId}/containers/{containerId}`
-    pub async fn delete_application_container_template(
-        &self,
-        app_id: &str,
-        container_id: &str,
-    ) -> crate::Result<()> {
-        let request = self.transport.request(
-            reqwest::Method::DELETE,
-            &format!(
-                "/apps/{}/containers/{}",
-                crate::transport::segment(app_id),
-                crate::transport::segment(container_id)
-            ),
-        );
-        self.transport.empty(request).await
-    }
+    pub async fn delete_application_container_template(&self, app_id: &str, container_id: &str) -> crate::Result<()> {
+let request = self.transport.request(reqwest::Method::DELETE, &format!("/apps/{}/containers/{}", crate::transport::segment(app_id), crate::transport::segment(container_id)));
+self.transport.empty(request).await
+}
 
     /// Patch Container Template
     ///
     /// Partially updates a container template within an application. Only provided fields will be updated; existing fields not included in the request will remain unchanged.
     ///
+    /// Scoped API key permission:
+    ///
+    /// - `MagicContainers.Update`
+    ///
     /// Returns: Container template was successfully updated.
     ///
     /// `PATCH /apps/{appId}/containers/{containerId}`
-    pub async fn patch_application_container_template(
-        &self,
-        app_id: &str,
-        container_id: &str,
-        body: &PatchContainerRequest,
-    ) -> crate::Result<ContainerTemplate> {
-        let request = self
-            .transport
-            .request(
-                reqwest::Method::PATCH,
-                &format!(
-                    "/apps/{}/containers/{}",
-                    crate::transport::segment(app_id),
-                    crate::transport::segment(container_id)
-                ),
-            )
-            .json(body);
-        self.transport.json(request).await
-    }
+    pub async fn patch_application_container_template(&self, app_id: &str, container_id: &str, body: &PatchContainerRequest) -> crate::Result<ContainerTemplate> {
+let request = self.transport.request(reqwest::Method::PATCH, &format!("/apps/{}/containers/{}", crate::transport::segment(app_id), crate::transport::segment(container_id))).json(body);
+self.transport.json(request).await
+}
 
     /// Add Container Template
     ///
     /// Adds a new container template to an application.
     ///
+    /// Scoped API key permission:
+    ///
+    /// - `MagicContainers.Update`
+    ///
     /// Returns: Container template was successfully added.
     ///
     /// `POST /apps/{appId}/containers`
-    pub async fn add_application_container_template(
-        &self,
-        app_id: &str,
-        body: &AddContainerRequest,
-    ) -> crate::Result<ContainerTemplate> {
-        let request = self
-            .transport
-            .request(
-                reqwest::Method::POST,
-                &format!("/apps/{}/containers", crate::transport::segment(app_id)),
-            )
-            .json(body);
-        self.transport.json(request).await
-    }
+    pub async fn add_application_container_template(&self, app_id: &str, body: &AddContainerRequest) -> crate::Result<ContainerTemplate> {
+let request = self.transport.request(reqwest::Method::POST, &format!("/apps/{}/containers", crate::transport::segment(app_id))).json(body);
+self.transport.json(request).await
+}
 
     /// Update Application Endpoint
     ///
     /// Update an existing endpoint for given application
     ///
+    /// Scoped API key permission:
+    ///
+    /// - `MagicContainers.Update`
+    ///
     /// `PUT /apps/{appId}/endpoints/{endpointId}`
-    pub async fn update_application_endpoint(
-        &self,
-        app_id: &str,
-        endpoint_id: &str,
-        body: &EndpointRequest,
-    ) -> crate::Result<()> {
-        let request = self
-            .transport
-            .request(
-                reqwest::Method::PUT,
-                &format!(
-                    "/apps/{}/endpoints/{}",
-                    crate::transport::segment(app_id),
-                    crate::transport::segment(endpoint_id)
-                ),
-            )
-            .json(body);
-        self.transport.empty(request).await
-    }
+    pub async fn update_application_endpoint(&self, app_id: &str, endpoint_id: &str, body: &EndpointRequest) -> crate::Result<()> {
+let request = self.transport.request(reqwest::Method::PUT, &format!("/apps/{}/endpoints/{}", crate::transport::segment(app_id), crate::transport::segment(endpoint_id))).json(body);
+self.transport.empty(request).await
+}
 
     /// Delete application endpoint
     ///
     /// Delete endpoint of a container for given application.
     ///
+    /// Scoped API key permission:
+    ///
+    /// - `MagicContainers.Update`
+    ///
     /// `DELETE /apps/{appId}/endpoints/{endpointId}`
-    pub async fn delete_application_endpoint(
-        &self,
-        app_id: &str,
-        endpoint_id: &str,
-    ) -> crate::Result<()> {
-        let request = self.transport.request(
-            reqwest::Method::DELETE,
-            &format!(
-                "/apps/{}/endpoints/{}",
-                crate::transport::segment(app_id),
-                crate::transport::segment(endpoint_id)
-            ),
-        );
-        self.transport.empty(request).await
-    }
+    pub async fn delete_application_endpoint(&self, app_id: &str, endpoint_id: &str) -> crate::Result<()> {
+let request = self.transport.request(reqwest::Method::DELETE, &format!("/apps/{}/endpoints/{}", crate::transport::segment(app_id), crate::transport::segment(endpoint_id)));
+self.transport.empty(request).await
+}
 
     /// List application endpoints
     ///
     /// List endpoints from all containers for given application
     ///
+    /// Scoped API key permissions (any one of):
+    ///
+    /// - `MagicContainers.Update`
+    /// - `MagicContainers.Read`
+    ///
     /// Returns: Endpoints were successfully retrieved.
     ///
     /// `GET /apps/{appId}/endpoints`
-    pub async fn list_application_endpoints(
-        &self,
-        app_id: &str,
-    ) -> crate::Result<ListEndpointsResponse> {
-        let request = self.transport.request(
-            reqwest::Method::GET,
-            &format!("/apps/{}/endpoints", crate::transport::segment(app_id)),
-        );
-        self.transport.json(request).await
-    }
+    pub async fn list_application_endpoints(&self, app_id: &str) -> crate::Result<ListEndpointsResponse> {
+let request = self.transport.request(reqwest::Method::GET, &format!("/apps/{}/endpoints", crate::transport::segment(app_id)));
+self.transport.json(request).await
+}
 
     /// Add application endpoint
     ///
     /// Add CDN or Anycast endpoint to a container of given application.
     ///
+    /// Scoped API key permission:
+    ///
+    /// - `MagicContainers.Update`
+    ///
     /// Returns: Endpoint was successfully created.
     ///
     /// `POST /apps/{appId}/containers/{containerId}/endpoints`
-    pub async fn add_application_endpoint(
-        &self,
-        app_id: &str,
-        container_id: &str,
-        body: &EndpointRequest,
-    ) -> crate::Result<SaveEndpointResponse> {
-        let request = self
-            .transport
-            .request(
-                reqwest::Method::POST,
-                &format!(
-                    "/apps/{}/containers/{}/endpoints",
-                    crate::transport::segment(app_id),
-                    crate::transport::segment(container_id)
-                ),
-            )
-            .json(body);
-        self.transport.json(request).await
-    }
+    pub async fn add_application_endpoint(&self, app_id: &str, container_id: &str, body: &EndpointRequest) -> crate::Result<SaveEndpointResponse> {
+let request = self.transport.request(reqwest::Method::POST, &format!("/apps/{}/containers/{}/endpoints", crate::transport::segment(app_id), crate::transport::segment(container_id))).json(body);
+self.transport.json(request).await
+}
 
     /// Get User Limits
     ///
     /// Retrieves the current resource limits and usage for the authenticated user, including application counts and instance limits.
     ///
+    /// Scoped API key permissions (any one of):
+    ///
+    /// - `MagicContainers.Update`
+    /// - `MagicContainers.Read`
+    ///
     /// Returns: Limits were successfully retrieved.
     ///
     /// `GET /limits`
     pub async fn get_limits(&self) -> crate::Result<UserLimits> {
-        let request = self.transport.request(reqwest::Method::GET, "/limits");
-        self.transport.json(request).await
-    }
+let request = self.transport.request(reqwest::Method::GET, "/limits");
+self.transport.json(request).await
+}
 
     /// List Nodes
     ///
@@ -757,11 +702,9 @@ impl ContainersClient {
     ///
     /// `GET /nodes`
     pub async fn list_nodes(&self, query: &ListNodesQuery) -> crate::Result<ListNodesResponse> {
-        let request = self
-            .transport
-            .request_with_query(reqwest::Method::GET, "/nodes", query)?;
-        self.transport.json(request).await
-    }
+let request = self.transport.request_with_query(reqwest::Method::GET, "/nodes", query)?;
+self.transport.json(request).await
+}
 
     /// List Node IPs (Plain)
     ///
@@ -771,304 +714,266 @@ impl ContainersClient {
     ///
     /// `GET /nodes/plain`
     pub async fn list_nodes_plain(&self) -> crate::Result<Vec<String>> {
-        let request = self.transport.request(reqwest::Method::GET, "/nodes/plain");
-        self.transport.json(request).await
-    }
+let request = self.transport.request(reqwest::Method::GET, "/nodes/plain");
+self.transport.json(request).await
+}
 
     /// Recreate Pod
     ///
     /// Recreate a pod, deleting previous one.
     ///
+    /// Scoped API key permission:
+    ///
+    /// - `MagicContainers.Update`
+    ///
     /// `POST /apps/{appId}/pods/{podId}/recreate`
     pub async fn recreate_pod(&self, app_id: &str, pod_id: &str) -> crate::Result<()> {
-        let request = self.transport.request(
-            reqwest::Method::POST,
-            &format!(
-                "/apps/{}/pods/{}/recreate",
-                crate::transport::segment(app_id),
-                crate::transport::segment(pod_id)
-            ),
-        );
-        self.transport.empty(request).await
-    }
+let request = self.transport.request(reqwest::Method::POST, &format!("/apps/{}/pods/{}/recreate", crate::transport::segment(app_id), crate::transport::segment(pod_id)));
+self.transport.empty(request).await
+}
 
     /// List Regions
     ///
     /// Lists all available regions where applications can be deployed, including their anycast support and capacity status. Optionally filter by GPU type and required GPU count.
     ///
+    /// Scoped API key permissions (any one of):
+    ///
+    /// - `MagicContainers.Update`
+    /// - `MagicContainers.Read`
+    ///
     /// Returns: Regions were successfully retrieved.
     ///
     /// `GET /regions`
-    pub async fn list_regions(
-        &self,
-        query: &ListRegionsQuery,
-    ) -> crate::Result<ListRegionsResponse> {
-        let request = self
-            .transport
-            .request_with_query(reqwest::Method::GET, "/regions", query)?;
-        self.transport.json(request).await
-    }
+    pub async fn list_regions(&self, query: &ListRegionsQuery) -> crate::Result<ListRegionsResponse> {
+let request = self.transport.request_with_query(reqwest::Method::GET, "/regions", query)?;
+self.transport.json(request).await
+}
 
     /// Get Optimal Base Region
     ///
     /// Returns the optimal base region for deployment based on the user's CDN server token location. Optionally filter by GPU type and required GPU count.
     ///
+    /// Scoped API key permissions (any one of):
+    ///
+    /// - `MagicContainers.Update`
+    /// - `MagicContainers.Read`
+    ///
     /// Returns: Optimal base region was successfully retrieved.
     ///
     /// `GET /regions/optimal`
-    pub async fn get_optimal_base_region(
-        &self,
-        query: &GetOptimalBaseRegionQuery,
-    ) -> crate::Result<OptimalBaseRegionResponse> {
-        let request =
-            self.transport
-                .request_with_query(reqwest::Method::GET, "/regions/optimal", query)?;
-        self.transport.json(request).await
-    }
+    pub async fn get_optimal_base_region(&self, query: &GetOptimalBaseRegionQuery) -> crate::Result<OptimalBaseRegionResponse> {
+let request = self.transport.request_with_query(reqwest::Method::GET, "/regions/optimal", query)?;
+self.transport.json(request).await
+}
 
     /// Get Application Region Settings
     ///
     /// Retrieves the current region settings for an application, including allowed regions, required regions, and maximum allowed regions.
     ///
+    /// Scoped API key permissions (any one of):
+    ///
+    /// - `MagicContainers.Update`
+    /// - `MagicContainers.Read`
+    ///
     /// Returns: Region settings retrieved successfully.
     ///
     /// `GET /apps/{appId}/region-settings`
-    pub async fn get_application_region_settings(
-        &self,
-        app_id: &str,
-    ) -> crate::Result<RegionSettings> {
-        let request = self.transport.request(
-            reqwest::Method::GET,
-            &format!(
-                "/apps/{}/region-settings",
-                crate::transport::segment(app_id)
-            ),
-        );
-        self.transport.json(request).await
-    }
+    pub async fn get_application_region_settings(&self, app_id: &str) -> crate::Result<RegionSettings> {
+let request = self.transport.request(reqwest::Method::GET, &format!("/apps/{}/region-settings", crate::transport::segment(app_id)));
+self.transport.json(request).await
+}
 
     /// Update Application Region Settings
     ///
     /// Updates the region settings for an application, including allowed regions, required regions, and maximum allowed regions.
     ///
+    /// Scoped API key permission:
+    ///
+    /// - `MagicContainers.Update`
+    ///
     /// `PUT /apps/{appId}/region-settings`
-    pub async fn update_application_region_settings(
-        &self,
-        app_id: &str,
-        body: &UpdateRegionSettingsRequest,
-    ) -> crate::Result<()> {
-        let request = self
-            .transport
-            .request(
-                reqwest::Method::PUT,
-                &format!(
-                    "/apps/{}/region-settings",
-                    crate::transport::segment(app_id)
-                ),
-            )
-            .json(body);
-        self.transport.empty(request).await
-    }
+    pub async fn update_application_region_settings(&self, app_id: &str, body: &UpdateRegionSettingsRequest) -> crate::Result<()> {
+let request = self.transport.request(reqwest::Method::PUT, &format!("/apps/{}/region-settings", crate::transport::segment(app_id))).json(body);
+self.transport.empty(request).await
+}
 
     /// Delete All Volume Instances
     ///
-    /// Deletes all volume instances for a volume template. All instances must be detached before deletion.
+    /// Deletes a volume template and all its instances. The volume must be detached from the application and all instances must be detached before deletion.
+    ///
+    /// Scoped API key permission:
+    ///
+    /// - `MagicContainers.Update`
     ///
     /// Returns: Volume instances were deleted.
     ///
     /// `DELETE /apps/{appId}/volumes/{volumeId}`
-    pub async fn delete_all_volume_instances(
-        &self,
-        app_id: &str,
-        volume_id: &str,
-    ) -> crate::Result<DeleteAllVolumeInstancesResponse> {
-        let request = self.transport.request(
-            reqwest::Method::DELETE,
-            &format!(
-                "/apps/{}/volumes/{}",
-                crate::transport::segment(app_id),
-                crate::transport::segment(volume_id)
-            ),
-        );
-        self.transport.json(request).await
-    }
+    pub async fn delete_all_volume_instances(&self, app_id: &str, volume_id: &str) -> crate::Result<DeleteAllVolumeInstancesResponse> {
+let request = self.transport.request(reqwest::Method::DELETE, &format!("/apps/{}/volumes/{}", crate::transport::segment(app_id), crate::transport::segment(volume_id)));
+self.transport.json(request).await
+}
 
     /// Update Volume
     ///
     /// Partially updates a volume template's configuration including name and size. Only provided fields will be updated.
     ///
+    /// Scoped API key permission:
+    ///
+    /// - `MagicContainers.Update`
+    ///
     /// Returns: Volume was successfully updated.
     ///
     /// `PATCH /apps/{appId}/volumes/{volumeId}`
-    pub async fn update_volume(
-        &self,
-        app_id: &str,
-        volume_id: &str,
-        body: &PatchVolumeRequest,
-    ) -> crate::Result<UpdateVolumeResponse> {
-        let request = self
-            .transport
-            .request(
-                reqwest::Method::PATCH,
-                &format!(
-                    "/apps/{}/volumes/{}",
-                    crate::transport::segment(app_id),
-                    crate::transport::segment(volume_id)
-                ),
-            )
-            .json(body);
-        self.transport.json(request).await
-    }
+    pub async fn update_volume(&self, app_id: &str, volume_id: &str, body: &PatchVolumeRequest) -> crate::Result<UpdateVolumeResponse> {
+let request = self.transport.request(reqwest::Method::PATCH, &format!("/apps/{}/volumes/{}", crate::transport::segment(app_id), crate::transport::segment(volume_id))).json(body);
+self.transport.json(request).await
+}
+
+    /// Set Volume Mounts
+    ///
+    /// Sets every application container that mounts the volume and the path it is mounted at, in a single application update. Containers left out of the list stop mounting the volume; an empty list detaches it from the application.
+    ///
+    /// Scoped API key permission:
+    ///
+    /// - `MagicContainers.Update`
+    ///
+    /// Returns: Mounts were set; when they changed, the pods restart once with the new mounts.
+    ///
+    /// `PUT /apps/{appId}/volumes/{volumeId}/mounts`
+    pub async fn set_volume_mounts(&self, app_id: &str, volume_id: &str, body: &SetVolumeMountsRequest) -> crate::Result<SetVolumeMountsResponse> {
+let request = self.transport.request(reqwest::Method::PUT, &format!("/apps/{}/volumes/{}/mounts", crate::transport::segment(app_id), crate::transport::segment(volume_id))).json(body);
+self.transport.json(request).await
+}
 
     /// List Volumes
     ///
     /// Lists all volume templates and their instances for an application, including usage statistics.
     ///
+    /// Scoped API key permissions (any one of):
+    ///
+    /// - `MagicContainers.Update`
+    /// - `MagicContainers.Read`
+    ///
     /// Returns: Volumes were successfully retrieved.
     ///
     /// `GET /apps/{appId}/volumes`
     pub async fn list_volumes(&self, app_id: &str) -> crate::Result<ListVolumesResponse> {
-        let request = self.transport.request(
-            reqwest::Method::GET,
-            &format!("/apps/{}/volumes", crate::transport::segment(app_id)),
-        );
-        self.transport.json(request).await
-    }
+let request = self.transport.request(reqwest::Method::GET, &format!("/apps/{}/volumes", crate::transport::segment(app_id)));
+self.transport.json(request).await
+}
 
     /// Detach Volume
     ///
     /// Detaches a volume template from all application containers.
     ///
+    /// Scoped API key permission:
+    ///
+    /// - `MagicContainers.Update`
+    ///
     /// Returns: Volume was detached from the application.
     ///
     /// `POST /apps/{appId}/volumes/{volumeId}/detach`
-    pub async fn detach_volume(
-        &self,
-        app_id: &str,
-        volume_id: &str,
-    ) -> crate::Result<DetachVolumeResponse> {
-        let request = self.transport.request(
-            reqwest::Method::POST,
-            &format!(
-                "/apps/{}/volumes/{}/detach",
-                crate::transport::segment(app_id),
-                crate::transport::segment(volume_id)
-            ),
-        );
-        self.transport.json(request).await
-    }
+    pub async fn detach_volume(&self, app_id: &str, volume_id: &str) -> crate::Result<DetachVolumeResponse> {
+let request = self.transport.request(reqwest::Method::POST, &format!("/apps/{}/volumes/{}/detach", crate::transport::segment(app_id), crate::transport::segment(volume_id)));
+self.transport.json(request).await
+}
 
     /// Delete Volume Instance
     ///
     /// Deletes a specific volume instance. The volume must be detached before deletion.
     ///
+    /// Scoped API key permission:
+    ///
+    /// - `MagicContainers.Update`
+    ///
     /// Returns: Volume instance was deleted.
     ///
     /// `DELETE /apps/{appId}/volumes/{volumeId}/instances/{instanceId}`
-    pub async fn delete_volume_instance(
-        &self,
-        app_id: &str,
-        volume_id: &str,
-        instance_id: &str,
-    ) -> crate::Result<DeleteVolumeInstanceResponse> {
-        let request = self.transport.request(
-            reqwest::Method::DELETE,
-            &format!(
-                "/apps/{}/volumes/{}/instances/{}",
-                crate::transport::segment(app_id),
-                crate::transport::segment(volume_id),
-                crate::transport::segment(instance_id)
-            ),
-        );
-        self.transport.json(request).await
-    }
+    pub async fn delete_volume_instance(&self, app_id: &str, volume_id: &str, instance_id: &str) -> crate::Result<DeleteVolumeInstanceResponse> {
+let request = self.transport.request(reqwest::Method::DELETE, &format!("/apps/{}/volumes/{}/instances/{}", crate::transport::segment(app_id), crate::transport::segment(volume_id), crate::transport::segment(instance_id)));
+self.transport.json(request).await
+}
 
     /// List log-forwarding configurations
     ///
     /// Get a list of all log-forwarding configurations for the authenticated user.
     ///
+    /// Scoped API key permissions (any one of):
+    ///
+    /// - `MagicContainers.Read`
+    /// - `MagicContainers.Update`
+    ///
     /// Returns: List of log-forwarding configurations retrieved successfully.
     ///
     /// `GET /log/forwarding`
-    pub async fn list_log_forwarding_configurations(
-        &self,
-    ) -> crate::Result<ListLogForwardingResponse> {
-        let request = self
-            .transport
-            .request(reqwest::Method::GET, "/log/forwarding");
-        self.transport.json(request).await
-    }
+    pub async fn list_log_forwarding_configurations(&self) -> crate::Result<ListLogForwardingResponse> {
+let request = self.transport.request(reqwest::Method::GET, "/log/forwarding");
+self.transport.json(request).await
+}
 
     /// Create log forwarding configuration
     ///
     /// Create a new log forwarding configuration.
     ///
+    /// Scoped API key permission:
+    ///
+    /// - `MagicContainers.Update`
+    ///
     /// Returns: Log-forwarding configuration created successfully.
     ///
     /// `POST /log/forwarding`
-    pub async fn create_log_forwarding_configuration(
-        &self,
-        body: &CreateLogForwardingRequest,
-    ) -> crate::Result<LogForwardingConfiguration> {
-        let request = self
-            .transport
-            .request(reqwest::Method::POST, "/log/forwarding")
-            .json(body);
-        self.transport.json(request).await
-    }
+    pub async fn create_log_forwarding_configuration(&self, body: &CreateLogForwardingRequest) -> crate::Result<LogForwardingConfiguration> {
+let request = self.transport.request(reqwest::Method::POST, "/log/forwarding").json(body);
+self.transport.json(request).await
+}
 
     /// Get log-forwarding configuration
     ///
     /// Get a specific log-forwarding configuration by ID.
     ///
+    /// Scoped API key permissions (any one of):
+    ///
+    /// - `MagicContainers.Read`
+    /// - `MagicContainers.Update`
+    ///
     /// Returns: Log-forwarding configuration retrieved successfully.
     ///
     /// `GET /log/forwarding/{appId}`
-    pub async fn get_log_forwarding_configuration(
-        &self,
-        app_id: &str,
-    ) -> crate::Result<LogForwardingConfiguration> {
-        let request = self.transport.request(
-            reqwest::Method::GET,
-            &format!("/log/forwarding/{}", crate::transport::segment(app_id)),
-        );
-        self.transport.json(request).await
-    }
+    pub async fn get_log_forwarding_configuration(&self, app_id: &str) -> crate::Result<LogForwardingConfiguration> {
+let request = self.transport.request(reqwest::Method::GET, &format!("/log/forwarding/{}", crate::transport::segment(app_id)));
+self.transport.json(request).await
+}
 
     /// Update log-forwarding configuration
     ///
     /// Update an existing log-forwarding configuration.
     ///
+    /// Scoped API key permission:
+    ///
+    /// - `MagicContainers.Update`
+    ///
     /// Returns: Log-forwarding configuration updated successfully.
     ///
     /// `PUT /log/forwarding/{appId}`
-    pub async fn update_log_forwarding_configuration(
-        &self,
-        app_id: &str,
-        body: &CreateLogForwardingRequest,
-    ) -> crate::Result<LogForwardingConfiguration> {
-        let request = self
-            .transport
-            .request(
-                reqwest::Method::PUT,
-                &format!("/log/forwarding/{}", crate::transport::segment(app_id)),
-            )
-            .json(body);
-        self.transport.json(request).await
-    }
+    pub async fn update_log_forwarding_configuration(&self, app_id: &str, body: &CreateLogForwardingRequest) -> crate::Result<LogForwardingConfiguration> {
+let request = self.transport.request(reqwest::Method::PUT, &format!("/log/forwarding/{}", crate::transport::segment(app_id))).json(body);
+self.transport.json(request).await
+}
 
     /// Delete log-forwarding configuration
     ///
     /// Delete a log-forwarding configuration.
     ///
+    /// Scoped API key permission:
+    ///
+    /// - `MagicContainers.Update`
+    ///
     /// `DELETE /log/forwarding/{appId}`
     pub async fn delete_log_forwarding_configuration(&self, app_id: &str) -> crate::Result<()> {
-        let request = self.transport.request(
-            reqwest::Method::DELETE,
-            &format!("/log/forwarding/{}", crate::transport::segment(app_id)),
-        );
-        self.transport.empty(request).await
-    }
+let request = self.transport.request(reqwest::Method::DELETE, &format!("/log/forwarding/{}", crate::transport::segment(app_id)));
+self.transport.empty(request).await
+}
+
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1077,10 +982,7 @@ pub struct AddApplicationRequest {
     pub name: String,
     #[serde(rename = "runtimeType")]
     pub runtime_type: ApplicationRuntimeType,
-    #[serde(
-        rename = "terminationGracePeriodSeconds",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "terminationGracePeriodSeconds", skip_serializing_if = "Option::is_none")]
     pub termination_grace_period_seconds: Option<i64>,
     #[serde(rename = "repositorySettings", skip_serializing_if = "Option::is_none")]
     pub repository_settings: Option<RepositorySettings>,
@@ -1088,6 +990,12 @@ pub struct AddApplicationRequest {
     pub auto_scaling: AutoscalingSettings,
     #[serde(rename = "regionSettings")]
     pub region_settings: UpdateRegionSettingsRequest,
+    #[serde(rename = "rollingUpdateFailurePolicy", skip_serializing_if = "Option::is_none")]
+    pub rolling_update_failure_policy: Option<RollingUpdateFailurePolicy>,
+    /// Whether to deploy the application after saving. Omitted or true deploys as usual.
+    /// Set to false to keep an already-undeployed application undeployed after saving its config.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub deploy: Option<bool>,
     #[serde(rename = "containerTemplates", skip_serializing_if = "Option::is_none")]
     pub container_templates: Option<Vec<ContainerRequest>>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -1125,10 +1033,7 @@ pub struct AddContainerRequest {
     pub entry_point: Option<ContainerEntryPoint>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub probes: Option<ContainerProbes>,
-    #[serde(
-        rename = "environmentVariables",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "environmentVariables", skip_serializing_if = "Option::is_none")]
     pub environment_variables: Option<Vec<EnvironmentVariable>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub endpoints: Option<Vec<EndpointRequest>>,
@@ -1190,6 +1095,23 @@ pub struct Application {
     pub network_settings: Option<NetworkLimits>,
     #[serde(rename = "repositorySettings", skip_serializing_if = "Option::is_none")]
     pub repository_settings: Option<RepositorySettings>,
+    #[serde(rename = "terminationGracePeriodSeconds", skip_serializing_if = "Option::is_none")]
+    pub termination_grace_period_seconds: Option<i64>,
+    #[serde(rename = "rollingUpdateFailurePolicy")]
+    pub rolling_update_failure_policy: RollingUpdateFailurePolicy,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ApplicationLogRecord {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub timestamp: Option<String>,
+    #[serde(rename = "logId", skip_serializing_if = "Option::is_none")]
+    pub log_id: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub message: Option<serde_json::Value>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub labels: Option<std::collections::HashMap<String, String>>,
 }
 
 str_enum! {
@@ -1220,8 +1142,12 @@ pub struct AutoscalingSettings {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct CdnEndpointRequest {
+    /// Forces HTTPS for visitors on the endpoint's CDN hostname; it does not change how the edge reaches the container.
     #[serde(rename = "isSslEnabled", skip_serializing_if = "Option::is_none")]
     pub is_ssl_enabled: Option<bool>,
+    /// The container serves HTTPS on its port, so the edge connects to it over TLS; omit on update to keep the current value.
+    #[serde(rename = "containerUsesHttps", skip_serializing_if = "Option::is_none")]
+    pub container_uses_https: Option<bool>,
     #[serde(rename = "stickySessions", skip_serializing_if = "Option::is_none")]
     pub sticky_sessions: Option<StickySessionSettings>,
     #[serde(rename = "pullZoneId", skip_serializing_if = "Option::is_none")]
@@ -1233,15 +1159,9 @@ pub struct CdnEndpointRequest {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct ContainerConfigSuggestions {
-    #[serde(
-        rename = "endpointSuggestions",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "endpointSuggestions", skip_serializing_if = "Option::is_none")]
     pub endpoint_suggestions: Option<Vec<EndpointRequest>>,
-    #[serde(
-        rename = "environmentVariablesSuggestions",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "environmentVariablesSuggestions", skip_serializing_if = "Option::is_none")]
     pub environment_variables_suggestions: Option<Vec<EnvironmentVariableSuggestion>>,
     #[serde(rename = "volumeSuggestions", skip_serializing_if = "Option::is_none")]
     pub volume_suggestions: Option<Vec<VolumeSuggestion>>,
@@ -1258,10 +1178,7 @@ pub struct ContainerConfigSuggestions {
     pub instructions: Option<String>,
     /// The image's documentation (AppName, Description, Instructions, documented variables) is still being generated:
     /// ask again in a few seconds for it.
-    #[serde(
-        rename = "documentationPending",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "documentationPending", skip_serializing_if = "Option::is_none")]
     pub documentation_pending: Option<bool>,
     #[serde(rename = "registryUrl", skip_serializing_if = "Option::is_none")]
     pub registry_url: Option<String>,
@@ -1292,13 +1209,12 @@ pub struct ContainerEndpoint {
     pub port_mappings: Vec<EndpointPortMapping>,
     #[serde(rename = "stickySessions", skip_serializing_if = "Option::is_none")]
     pub sticky_sessions: Option<EndpointStickySession>,
-    #[serde(
-        rename = "internalIpAddresses",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "internalIpAddresses", skip_serializing_if = "Option::is_none")]
     pub internal_ip_addresses: Option<Vec<EndpointInternalIp>>,
     #[serde(rename = "publicIpAddresses", skip_serializing_if = "Option::is_none")]
     pub public_ip_addresses: Option<Vec<EndpointInternalIp>>,
+    #[serde(rename = "containerUsesHttps", skip_serializing_if = "Option::is_none")]
+    pub container_uses_https: Option<bool>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1358,10 +1274,7 @@ pub struct ContainerPortMappingRequest {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct ContainerProbe {
-    #[serde(
-        rename = "initialDelaySeconds",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "initialDelaySeconds", skip_serializing_if = "Option::is_none")]
     pub initial_delay_seconds: Option<i32>,
     #[serde(rename = "periodSeconds", skip_serializing_if = "Option::is_none")]
     pub period_seconds: Option<i32>,
@@ -1407,15 +1320,9 @@ pub struct ContainerRegistry {
     pub host_name: Option<String>,
     #[serde(rename = "userName", skip_serializing_if = "Option::is_none")]
     pub user_name: Option<String>,
-    #[serde(
-        rename = "firstPasswordSymbols",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "firstPasswordSymbols", skip_serializing_if = "Option::is_none")]
     pub first_password_symbols: Option<String>,
-    #[serde(
-        rename = "lastPasswordSymbols",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "lastPasswordSymbols", skip_serializing_if = "Option::is_none")]
     pub last_password_symbols: Option<String>,
     #[serde(rename = "createdAt", skip_serializing_if = "Option::is_none")]
     pub created_at: Option<String>,
@@ -1440,10 +1347,7 @@ pub struct ContainerRegistryRequest {
     /// Required for the Oci type and ignored for the others.
     #[serde(rename = "hostName", skip_serializing_if = "Option::is_none")]
     pub host_name: Option<String>,
-    #[serde(
-        rename = "passwordCredentials",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "passwordCredentials", skip_serializing_if = "Option::is_none")]
     pub password_credentials: Option<Credentials>,
 }
 
@@ -1472,10 +1376,7 @@ pub struct ContainerRequest {
     pub entry_point: Option<ContainerEntryPoint>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub probes: Option<ContainerProbes>,
-    #[serde(
-        rename = "environmentVariables",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "environmentVariables", skip_serializing_if = "Option::is_none")]
     pub environment_variables: Option<Vec<EnvironmentVariable>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub endpoints: Option<Vec<EndpointRequest>>,
@@ -1664,13 +1565,12 @@ pub struct EndpointListItem {
     pub container_id: String,
     #[serde(rename = "stickySessions", skip_serializing_if = "Option::is_none")]
     pub sticky_sessions: Option<EndpointStickySession>,
-    #[serde(
-        rename = "internalIpAddresses",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "internalIpAddresses", skip_serializing_if = "Option::is_none")]
     pub internal_ip_addresses: Option<Vec<EndpointInternalIp>>,
     #[serde(rename = "publicIpAddresses", skip_serializing_if = "Option::is_none")]
     pub public_ip_addresses: Option<Vec<EndpointInternalIp>>,
+    #[serde(rename = "containerUsesHttps", skip_serializing_if = "Option::is_none")]
+    pub container_uses_https: Option<bool>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1769,6 +1669,26 @@ pub struct ErrorDetails {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ExecSessionRequest {
+    #[serde(rename = "podName")]
+    pub pod_name: String,
+    #[serde(rename = "containerName")]
+    pub container_name: String,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ExecSessionResponse {
+    /// The WebSocket URL to connect to.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub url: Option<String>,
+    /// Send this as the first text message after the WebSocket is opened.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct FindContainerImageRegistryResult {
     #[serde(rename = "registryId")]
     pub registry_id: String,
@@ -1847,6 +1767,18 @@ pub struct FoundContainerImage {
     pub image_tag: String,
     #[serde(rename = "imageDigest")]
     pub image_digest: String,
+}
+
+/// Distinct values observed for a given application log label.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetApplicationLogLabelValuesResponse {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<String>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub meta: Option<ListMeta>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cursor: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2002,10 +1934,7 @@ str_enum! {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct ImageConfig {
-    #[serde(
-        rename = "endpointSuggestions",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "endpointSuggestions", skip_serializing_if = "Option::is_none")]
     pub endpoint_suggestions: Option<Vec<EndpointRequest>>,
     #[serde(rename = "volumeSuggestions", skip_serializing_if = "Option::is_none")]
     pub volume_suggestions: Option<Vec<VolumeSuggestion>>,
@@ -2039,6 +1968,18 @@ pub struct Int32StatusIndicator {
     pub indicator: Option<i32>,
     #[serde(rename = "statusGrade", skip_serializing_if = "Option::is_none")]
     pub status_grade: Option<Grade>,
+}
+
+/// List of label names available for application log filtering.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListApplicationLogLabelsResponse {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<String>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub meta: Option<ListMeta>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cursor: Option<String>,
 }
 
 /// List applications response
@@ -2250,18 +2191,22 @@ pub struct LogForwardingConfiguration {
     pub enabled: Option<bool>,
 }
 
+str_enum! {
+    LogLabel {
+        Pod = "pod",
+        Container = "container",
+        Source = "source",
+        Region = "region",
+        RegionZone = "regionZone",
+    }
+}
+
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct NetworkLimits {
-    #[serde(
-        rename = "ingressBandwidthLimit",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "ingressBandwidthLimit", skip_serializing_if = "Option::is_none")]
     pub ingress_bandwidth_limit: Option<i64>,
-    #[serde(
-        rename = "egressBandwidthLimit",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "egressBandwidthLimit", skip_serializing_if = "Option::is_none")]
     pub egress_bandwidth_limit: Option<i64>,
 }
 
@@ -2292,19 +2237,13 @@ pub struct Overview {
     pub average_cpu: Option<DoubleStatusIndicator>,
     #[serde(rename = "averageRAM", skip_serializing_if = "Option::is_none")]
     pub average_ram: Option<DoubleStatusIndicator>,
-    #[serde(
-        rename = "averageVolumesUsage",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "averageVolumesUsage", skip_serializing_if = "Option::is_none")]
     pub average_volumes_usage: Option<DoubleStatusIndicator>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub regions: Option<Vec<OverviewRegion>>,
     #[serde(rename = "averageLatency", skip_serializing_if = "Option::is_none")]
     pub average_latency: Option<f64>,
-    #[serde(
-        rename = "totalVolumeSizeInGb",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "totalVolumeSizeInGb", skip_serializing_if = "Option::is_none")]
     pub total_volume_size_in_gb: Option<f64>,
     #[serde(rename = "monthlyCost", skip_serializing_if = "Option::is_none")]
     pub monthly_cost: Option<f64>,
@@ -2350,10 +2289,7 @@ pub struct OverviewLimits {
     pub cpu_cores: Option<f64>,
     #[serde(rename = "ramBytes", skip_serializing_if = "Option::is_none")]
     pub ram_bytes: Option<f64>,
-    #[serde(
-        rename = "outboundBandwidthBytesPerSecond",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "outboundBandwidthBytesPerSecond", skip_serializing_if = "Option::is_none")]
     pub outbound_bandwidth_bytes_per_second: Option<f64>,
 }
 
@@ -2367,10 +2303,7 @@ pub struct OverviewPod {
     pub status: Option<PodStatus>,
     #[serde(rename = "lastHeartBeat", skip_serializing_if = "Option::is_none")]
     pub last_heart_beat: Option<String>,
-    #[serde(
-        rename = "outboundTrafficChart",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "outboundTrafficChart", skip_serializing_if = "Option::is_none")]
     pub outbound_traffic_chart: Option<std::collections::HashMap<String, i64>>,
     #[serde(rename = "cpuUsage", skip_serializing_if = "Option::is_none")]
     pub cpu_usage: Option<f64>,
@@ -2380,44 +2313,23 @@ pub struct OverviewPod {
     pub containers: Option<Vec<OverviewContainer>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub message: Option<String>,
-    #[serde(
-        rename = "volumesUtilizationPercentage",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "volumesUtilizationPercentage", skip_serializing_if = "Option::is_none")]
     pub volumes_utilization_percentage: Option<std::collections::HashMap<String, f64>>,
-    #[serde(
-        rename = "ephemeralStorageUsageBytes",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "ephemeralStorageUsageBytes", skip_serializing_if = "Option::is_none")]
     pub ephemeral_storage_usage_bytes: Option<i64>,
-    #[serde(
-        rename = "ephemeralStorageLimitBytes",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "ephemeralStorageLimitBytes", skip_serializing_if = "Option::is_none")]
     pub ephemeral_storage_limit_bytes: Option<i64>,
-    #[serde(
-        rename = "ephemeralStorageUsageRatio",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "ephemeralStorageUsageRatio", skip_serializing_if = "Option::is_none")]
     pub ephemeral_storage_usage_ratio: Option<f64>,
-    #[serde(
-        rename = "outboundConnectionsLimit",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "outboundConnectionsLimit", skip_serializing_if = "Option::is_none")]
     pub outbound_connections_limit: Option<i32>,
-    #[serde(
-        rename = "outboundConnectionsRejectedDiff",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "outboundConnectionsRejectedDiff", skip_serializing_if = "Option::is_none")]
     pub outbound_connections_rejected_diff: Option<i64>,
     #[serde(rename = "cpuUsageCores", skip_serializing_if = "Option::is_none")]
     pub cpu_usage_cores: Option<f64>,
     #[serde(rename = "ramUsageBytes", skip_serializing_if = "Option::is_none")]
     pub ram_usage_bytes: Option<f64>,
-    #[serde(
-        rename = "outboundBandwidthBytesPerSecond",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "outboundBandwidthBytesPerSecond", skip_serializing_if = "Option::is_none")]
     pub outbound_bandwidth_bytes_per_second: Option<f64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub volumes: Option<Vec<OverviewPodVolume>>,
@@ -2451,10 +2363,7 @@ pub struct OverviewRegion {
     pub average_cpu: Option<f64>,
     #[serde(rename = "averageRAM", skip_serializing_if = "Option::is_none")]
     pub average_ram: Option<f64>,
-    #[serde(
-        rename = "averageVolumesUsagePercentage",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "averageVolumesUsagePercentage", skip_serializing_if = "Option::is_none")]
     pub average_volumes_usage_percentage: Option<f64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub requests: Option<f64>,
@@ -2481,6 +2390,12 @@ pub struct PatchApplicationRequest {
     pub volumes: Option<Vec<VolumeRequest>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub gpu: Option<GpuConfig>,
+    #[serde(rename = "rollingUpdateFailurePolicy", skip_serializing_if = "Option::is_none")]
+    pub rolling_update_failure_policy: Option<RollingUpdateFailurePolicy>,
+    /// Whether to deploy the application after saving. Omitted or true deploys as usual.
+    /// Set to false to keep an already-undeployed application undeployed after saving its config.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub deploy: Option<bool>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2506,10 +2421,7 @@ pub struct PatchContainerRequest {
     pub entry_point: Option<ContainerEntryPoint>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub probes: Option<ContainerProbes>,
-    #[serde(
-        rename = "environmentVariables",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "environmentVariables", skip_serializing_if = "Option::is_none")]
     pub environment_variables: Option<Vec<EnvironmentVariable>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub endpoints: Option<Vec<EndpointRequest>>,
@@ -2642,6 +2554,15 @@ pub struct RepositorySettings {
     pub owner: Option<String>,
 }
 
+str_enum! {
+    /// What happens when a region fails to roll out a new version (it does not become ready within its deadline,
+    /// or its instances cannot be scheduled).
+    RollingUpdateFailurePolicy {
+        Rollback = "rollback",
+        Complete = "complete",
+    }
+}
+
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct SaveContainerRegistryResult {
@@ -2672,6 +2593,30 @@ str_enum! {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct SearchApplicationLogsMeta {
+    /// Number of items returned on this page.
+    #[serde(rename = "currentItems", skip_serializing_if = "Option::is_none")]
+    pub current_items: Option<i32>,
+    /// The `offset` value to request the next page, or `null` if there is no next page.
+    #[serde(rename = "nextOffset", skip_serializing_if = "Option::is_none")]
+    pub next_offset: Option<i32>,
+}
+
+/// Page of application log records. Pagination is offset-based via the request's
+/// `offset` and `limit` query parameters; the `cursor` field is unused.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SearchApplicationLogsResponse {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<ApplicationLogRecord>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub meta: Option<SearchApplicationLogsMeta>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cursor: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct SearchPublicContainerImagesRequest {
     /// The registry identifier. Can be "dockerhub", "github", or a private registry ID.
     #[serde(rename = "registryId")]
@@ -2681,6 +2626,45 @@ pub struct SearchPublicContainerImagesRequest {
     pub size: Option<i32>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub page: Option<i32>,
+}
+
+/// One container that mounts the volume
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SetVolumeMountRequest {
+    /// Id of the container template that mounts the volume.
+    #[serde(rename = "containerId")]
+    pub container_id: String,
+    /// Absolute path inside the container where the volume is mounted.
+    #[serde(rename = "mountPath")]
+    pub mount_path: String,
+}
+
+/// Set volume mounts request
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SetVolumeMountsRequest {
+    /// Every container that mounts the volume, each at its own path. A container left out does not mount it
+    /// any more, so an empty list detaches the volume from the application. The whole list is applied in one
+    /// application update, or nothing is when any mount is invalid.
+    pub mounts: Vec<SetVolumeMountRequest>,
+}
+
+/// Set volume mounts response
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SetVolumeMountsResponse {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mounts: Option<Vec<VolumeMountInList>>,
+}
+
+str_enum! {
+    Sorting {
+        Ascending = "ascending",
+        Descending = "descending",
+    }
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2700,24 +2684,13 @@ pub struct Statistics {
     pub ram_usage_chart: Option<std::collections::HashMap<String, f64>>,
     #[serde(rename = "trafficChart", skip_serializing_if = "Option::is_none")]
     pub traffic_chart: Option<std::collections::HashMap<String, f64>>,
-    #[serde(
-        rename = "volumesSplitUsageChart",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub volumes_split_usage_chart:
-        Option<std::collections::HashMap<String, std::collections::HashMap<String, f64>>>,
-    #[serde(
-        rename = "volumesSplitCapacityChart",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub volumes_split_capacity_chart:
-        Option<std::collections::HashMap<String, std::collections::HashMap<String, f64>>>,
+    #[serde(rename = "volumesSplitUsageChart", skip_serializing_if = "Option::is_none")]
+    pub volumes_split_usage_chart: Option<std::collections::HashMap<String, std::collections::HashMap<String, f64>>>,
+    #[serde(rename = "volumesSplitCapacityChart", skip_serializing_if = "Option::is_none")]
+    pub volumes_split_capacity_chart: Option<std::collections::HashMap<String, std::collections::HashMap<String, f64>>>,
     #[serde(rename = "volumesUsageChart", skip_serializing_if = "Option::is_none")]
     pub volumes_usage_chart: Option<std::collections::HashMap<String, f64>>,
-    #[serde(
-        rename = "volumesCapacityChart",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "volumesCapacityChart", skip_serializing_if = "Option::is_none")]
     pub volumes_capacity_chart: Option<std::collections::HashMap<String, f64>>,
 }
 
@@ -2728,10 +2701,7 @@ pub struct StatisticsCharts {
     pub active_regions_chart: Option<std::collections::HashMap<String, i32>>,
     #[serde(rename = "instancesChart", skip_serializing_if = "Option::is_none")]
     pub instances_chart: Option<std::collections::HashMap<String, i32>>,
-    #[serde(
-        rename = "instancesSplitChart",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "instancesSplitChart", skip_serializing_if = "Option::is_none")]
     pub instances_split_chart: Option<std::collections::HashMap<String, StatisticsRegionalChart>>,
     #[serde(rename = "cpuUsageSplitChart", skip_serializing_if = "Option::is_none")]
     pub cpu_usage_split_chart: Option<std::collections::HashMap<String, StatisticsRegionalChart>>,
@@ -2739,29 +2709,14 @@ pub struct StatisticsCharts {
     pub ram_usage_split_chart: Option<std::collections::HashMap<String, StatisticsRegionalChart>>,
     #[serde(rename = "trafficSplitChart", skip_serializing_if = "Option::is_none")]
     pub traffic_split_chart: Option<std::collections::HashMap<String, StatisticsRegionalChart>>,
-    #[serde(
-        rename = "ephemeralStorageSplitUsageChart",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub ephemeral_storage_split_usage_chart:
-        Option<std::collections::HashMap<String, StatisticsRegionalChart>>,
-    #[serde(
-        rename = "ephemeralStorageSplitLimitChart",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub ephemeral_storage_split_limit_chart:
-        Option<std::collections::HashMap<String, StatisticsRegionalChart>>,
-    #[serde(
-        rename = "volumesSplitUsageChart",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "ephemeralStorageSplitUsageChart", skip_serializing_if = "Option::is_none")]
+    pub ephemeral_storage_split_usage_chart: Option<std::collections::HashMap<String, StatisticsRegionalChart>>,
+    #[serde(rename = "ephemeralStorageSplitLimitChart", skip_serializing_if = "Option::is_none")]
+    pub ephemeral_storage_split_limit_chart: Option<std::collections::HashMap<String, StatisticsRegionalChart>>,
+    #[serde(rename = "volumesSplitUsageChart", skip_serializing_if = "Option::is_none")]
     pub volumes_split_usage_chart: Option<std::collections::HashMap<String, StatisticsVolumeChart>>,
-    #[serde(
-        rename = "volumesSplitCapacityChart",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub volumes_split_capacity_chart:
-        Option<std::collections::HashMap<String, StatisticsVolumeChart>>,
+    #[serde(rename = "volumesSplitCapacityChart", skip_serializing_if = "Option::is_none")]
+    pub volumes_split_capacity_chart: Option<std::collections::HashMap<String, StatisticsVolumeChart>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub releases: Option<Vec<StatisticsRelease>>,
 }
@@ -2908,10 +2863,7 @@ pub struct UsageSummary {
     pub average_latency: Option<f64>,
     #[serde(rename = "currentLatency", skip_serializing_if = "Option::is_none")]
     pub current_latency: Option<f64>,
-    #[serde(
-        rename = "totalVolumeSizeInGb",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "totalVolumeSizeInGb", skip_serializing_if = "Option::is_none")]
     pub total_volume_size_in_gb: Option<f64>,
     #[serde(rename = "monthlyCost", skip_serializing_if = "Option::is_none")]
     pub monthly_cost: Option<f64>,
@@ -2924,45 +2876,21 @@ pub struct UsageSummary {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct UserLimits {
-    #[serde(
-        rename = "maxNumberOfApplications",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "maxNumberOfApplications", skip_serializing_if = "Option::is_none")]
     pub max_number_of_applications: Option<i32>,
-    #[serde(
-        rename = "existingNumberOfApplications",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "existingNumberOfApplications", skip_serializing_if = "Option::is_none")]
     pub existing_number_of_applications: Option<i32>,
-    #[serde(
-        rename = "maxNumberOfRegionsPerApplication",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "maxNumberOfRegionsPerApplication", skip_serializing_if = "Option::is_none")]
     pub max_number_of_regions_per_application: Option<i32>,
-    #[serde(
-        rename = "maxCpuMilliCoresPerPod",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "maxCpuMilliCoresPerPod", skip_serializing_if = "Option::is_none")]
     pub max_cpu_milli_cores_per_pod: Option<i32>,
-    #[serde(
-        rename = "maxMemoryBytesPerPod",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "maxMemoryBytesPerPod", skip_serializing_if = "Option::is_none")]
     pub max_memory_bytes_per_pod: Option<i64>,
-    #[serde(
-        rename = "maxNumberOfInstancesPerRegion",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "maxNumberOfInstancesPerRegion", skip_serializing_if = "Option::is_none")]
     pub max_number_of_instances_per_region: Option<i32>,
-    #[serde(
-        rename = "maxNumberOfInstancesPerApplication",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "maxNumberOfInstancesPerApplication", skip_serializing_if = "Option::is_none")]
     pub max_number_of_instances_per_application: Option<i32>,
-    #[serde(
-        rename = "maxNumberOfVolumesPerApplication",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "maxNumberOfVolumesPerApplication", skip_serializing_if = "Option::is_none")]
     pub max_number_of_volumes_per_application: Option<i32>,
     #[serde(rename = "maxVolumeSize", skip_serializing_if = "Option::is_none")]
     pub max_volume_size: Option<i32>,
@@ -2988,20 +2916,16 @@ pub struct VolumeInList {
     pub size: Option<f64>,
     #[serde(rename = "totalUsage", skip_serializing_if = "Option::is_none")]
     pub total_usage: Option<f64>,
-    #[serde(
-        rename = "totalInstancesCount",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "totalInstancesCount", skip_serializing_if = "Option::is_none")]
     pub total_instances_count: Option<i32>,
-    #[serde(
-        rename = "attachedInstancesCount",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "attachedInstancesCount", skip_serializing_if = "Option::is_none")]
     pub attached_instances_count: Option<i32>,
     #[serde(rename = "containersCount", skip_serializing_if = "Option::is_none")]
     pub containers_count: Option<i32>,
     #[serde(rename = "volumeInstances", skip_serializing_if = "Option::is_none")]
     pub volume_instances: Option<Vec<VolumeInstance>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mounts: Option<Vec<VolumeMountInList>>,
 }
 
 /// Volume instance model
@@ -3024,6 +2948,19 @@ pub struct VolumeInstance {
     pub usage: Option<f64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub set: Option<String>,
+}
+
+/// Where the application's container templates mount the volume (the desired state). Empty once the
+/// volume is detached, even while its instances are still attached to pods that have not rolled yet.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VolumeMountInList {
+    #[serde(rename = "containerId", skip_serializing_if = "Option::is_none")]
+    pub container_id: Option<String>,
+    #[serde(rename = "containerName", skip_serializing_if = "Option::is_none")]
+    pub container_name: Option<String>,
+    #[serde(rename = "mountPath", skip_serializing_if = "Option::is_none")]
+    pub mount_path: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -3061,10 +2998,7 @@ str_enum! {
 pub struct VolumeSuggestion {
     #[serde(rename = "containerPath", skip_serializing_if = "Option::is_none")]
     pub container_path: Option<String>,
-    #[serde(
-        rename = "suggestedVolumeName",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "suggestedVolumeName", skip_serializing_if = "Option::is_none")]
     pub suggested_volume_name: Option<String>,
 }
 
@@ -3106,6 +3040,55 @@ pub struct ListApplicationsQuery {
     pub limit: Option<i32>,
 }
 
+/// Query parameters for [`ContainersClient::get_application_log_label_values`].
+#[derive(Debug, Clone, Default, PartialEq, Serialize)]
+pub struct GetApplicationLogLabelValuesQuery {
+    /// Lower bound of the time range. Defaults to 24 hours before `to` (or 24 hours ago) if omitted.
+    #[serde(rename = "from", skip_serializing_if = "Option::is_none")]
+    pub from: Option<String>,
+    /// Upper bound of the time range. Defaults to the current time if omitted.
+    #[serde(rename = "to", skip_serializing_if = "Option::is_none")]
+    pub to: Option<String>,
+}
+
+/// Query parameters for [`ContainersClient::get_application_logs`].
+#[derive(Debug, Clone, Default, PartialEq, Serialize)]
+pub struct GetApplicationLogsQuery {
+    /// Lower bound of the time range. Defaults to 24 hours before `to` (or 24 hours ago) if omitted.
+    #[serde(rename = "from", skip_serializing_if = "Option::is_none")]
+    pub from: Option<String>,
+    /// Upper bound of the time range. Defaults to the current time if omitted.
+    #[serde(rename = "to", skip_serializing_if = "Option::is_none")]
+    pub to: Option<String>,
+    /// Restricts results to the given pods. Accepts comma-separated values (`pod=pod-a,pod-b`) or repeated parameters (`pod=pod-a&pod=pod-b`).
+    #[serde(rename = "pod", skip_serializing_if = "Option::is_none")]
+    pub pod: Option<Vec<String>>,
+    /// Restricts results to the given containers. Accepts comma-separated values (`container=web,worker`) or repeated parameters (`container=web&container=worker`).
+    #[serde(rename = "container", skip_serializing_if = "Option::is_none")]
+    pub container: Option<Vec<String>>,
+    /// Restricts results to the given log sources. Accepts comma-separated values (`source=stdout,stderr`) or repeated parameters (`source=stdout&source=stderr`).
+    #[serde(rename = "source", skip_serializing_if = "Option::is_none")]
+    pub source: Option<Vec<String>>,
+    /// Free-text term matched against the log message.
+    #[serde(rename = "search", skip_serializing_if = "Option::is_none")]
+    pub search: Option<String>,
+    /// Restricts results to the given regions. Accepts comma-separated values (`region=de,ny`) or repeated parameters (`region=de&region=ny`).
+    #[serde(rename = "region", skip_serializing_if = "Option::is_none")]
+    pub region: Option<Vec<String>>,
+    /// Direction applied to every ordering key. Defaults to descending, so the newest entries come first.
+    #[serde(rename = "sort", skip_serializing_if = "Option::is_none")]
+    pub sort: Option<Sorting>,
+    /// Ordered list of labels to sort by. Accepts comma-separated values (`orderBy=container,region`) or repeated parameters (`orderBy=container&orderBy=region`). Results are always ordered by timestamp last, so the sequence acts as a hierarchy above the timestamp ordering. The `sort` direction applies to every key.
+    #[serde(rename = "orderBy", skip_serializing_if = "Option::is_none")]
+    pub order_by: Option<Vec<LogLabel>>,
+    /// Maximum number of entries to return.
+    #[serde(rename = "limit", skip_serializing_if = "Option::is_none")]
+    pub limit: Option<i32>,
+    /// Number of entries to skip before returning results.
+    #[serde(rename = "offset", skip_serializing_if = "Option::is_none")]
+    pub offset: Option<i32>,
+}
+
 /// Query parameters for [`ContainersClient::list_nodes`].
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
 pub struct ListNodesQuery {
@@ -3138,3 +3121,5 @@ pub struct GetOptimalBaseRegionQuery {
     #[serde(rename = "gpuCount", skip_serializing_if = "Option::is_none")]
     pub gpu_count: Option<i32>,
 }
+
+
