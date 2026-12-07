@@ -4,12 +4,12 @@
 //! Do not edit by hand.
 
 #![allow(
-    deprecated,
-    clippy::all,
-    rustdoc::bare_urls,
-    rustdoc::broken_intra_doc_links,
-    rustdoc::invalid_html_tags,
-    rustdoc::invalid_rust_codeblocks
+deprecated,
+clippy::all,
+rustdoc::bare_urls,
+rustdoc::broken_intra_doc_links,
+rustdoc::invalid_html_tags,
+rustdoc::invalid_rust_codeblocks
 )]
 
 use serde::{Deserialize, Serialize};
@@ -22,442 +22,367 @@ pub const BASE_URL: &str = "https://api.bunny.net";
 /// Authenticates with your account API key. Cheap to clone; clones share the connection pool.
 #[derive(Debug, Clone)]
 pub struct ComputeClient {
-    pub(crate) transport: crate::transport::Transport,
+pub(crate) transport: crate::transport::Transport,
 }
 
 impl ComputeClient {
-    /// Creates a client authenticated with your account API key.
-    pub fn new(api_key: &str) -> crate::Result<Self> {
-        Self::with_config(api_key, crate::Config::default())
-    }
+/// Creates a client authenticated with your account API key.
+pub fn new(api_key: &str) -> crate::Result<Self> {
+Self::with_config(api_key, crate::Config::default())
+}
 
-    /// Like [`ComputeClient::new`], with custom settings.
-    pub fn with_config(api_key: &str, config: crate::Config) -> crate::Result<Self> {
-        Ok(Self {
-            transport: crate::transport::Transport::new(api_key, BASE_URL, config)?,
-        })
-    }
+/// Like [`ComputeClient::new`], with custom settings.
+pub fn with_config(api_key: &str, config: crate::Config) -> crate::Result<Self> {
+Ok(Self { transport: crate::transport::Transport::new(api_key, BASE_URL, config)? })
+}
 
     /// Get Code
+    ///
+    /// Scoped API key permissions (any one of):
+    ///
+    /// - `EdgeScript.Read`
+    /// - `EdgeScript.Update`
     ///
     /// Returns: The code of the script with the requested ID
     ///
     /// `GET /compute/script/{id}/code`
     pub async fn get_code(&self, id: i64) -> crate::Result<EdgeScriptCodeModel> {
-        let request = self.transport.request(
-            reqwest::Method::GET,
-            &format!("/compute/script/{}/code", crate::transport::segment(id)),
-        );
-        self.transport.json(request).await
-    }
+let request = self.transport.request(reqwest::Method::GET, &format!("/compute/script/{}/code", crate::transport::segment(id)));
+self.transport.json(request).await
+}
 
     /// Set Code
     ///
+    /// Scoped API key permission:
+    ///
+    /// - `EdgeScript.Update`
+    ///
     /// `POST /compute/script/{id}/code`
     pub async fn set_code(&self, id: i64, body: &UpdateEdgeScriptCodeModel) -> crate::Result<()> {
-        let request = self
-            .transport
-            .request(
-                reqwest::Method::POST,
-                &format!("/compute/script/{}/code", crate::transport::segment(id)),
-            )
-            .json(body);
-        self.transport.empty(request).await
-    }
+let request = self.transport.request(reqwest::Method::POST, &format!("/compute/script/{}/code", crate::transport::segment(id))).json(body);
+self.transport.empty(request).await
+}
 
     /// Get Edge Script
+    ///
+    /// Scoped API key permissions (any one of):
+    ///
+    /// - `EdgeScript.Read`
+    /// - `EdgeScript.Update`
     ///
     /// Returns: The script with the requested ID
     ///
     /// `GET /compute/script/{id}`
     pub async fn get_edge_script(&self, id: i64) -> crate::Result<EdgeScriptModel> {
-        let request = self.transport.request(
-            reqwest::Method::GET,
-            &format!("/compute/script/{}", crate::transport::segment(id)),
-        );
-        self.transport.json(request).await
-    }
+let request = self.transport.request(reqwest::Method::GET, &format!("/compute/script/{}", crate::transport::segment(id)));
+self.transport.json(request).await
+}
 
     /// Update Edge Script
+    ///
+    /// Scoped API key permission:
+    ///
+    /// - `EdgeScript.Update`
     ///
     /// Returns: The script with the requested ID
     ///
     /// `POST /compute/script/{id}`
-    pub async fn update_edge_script(
-        &self,
-        id: i64,
-        body: &UpdateEdgeScriptModel,
-    ) -> crate::Result<EdgeScriptModel> {
-        let request = self
-            .transport
-            .request(
-                reqwest::Method::POST,
-                &format!("/compute/script/{}", crate::transport::segment(id)),
-            )
-            .json(body);
-        self.transport.json(request).await
-    }
+    pub async fn update_edge_script(&self, id: i64, body: &UpdateEdgeScriptModel) -> crate::Result<EdgeScriptModel> {
+let request = self.transport.request(reqwest::Method::POST, &format!("/compute/script/{}", crate::transport::segment(id))).json(body);
+self.transport.json(request).await
+}
 
     /// Delete Edge Script
     ///
+    /// Scoped API key permission:
+    ///
+    /// - `EdgeScript.Delete`
+    ///
     /// `DELETE /compute/script/{id}`
-    pub async fn delete_edge_script(
-        &self,
-        id: i64,
-        query: &DeleteEdgeScriptQuery,
-    ) -> crate::Result<()> {
-        let request = self.transport.request_with_query(
-            reqwest::Method::DELETE,
-            &format!("/compute/script/{}", crate::transport::segment(id)),
-            query,
-        )?;
-        self.transport.empty(request).await
-    }
+    pub async fn delete_edge_script(&self, id: i64, query: &DeleteEdgeScriptQuery) -> crate::Result<()> {
+let request = self.transport.request_with_query(reqwest::Method::DELETE, &format!("/compute/script/{}", crate::transport::segment(id)), query)?;
+self.transport.empty(request).await
+}
 
     /// Get Edge Script Statistics
+    ///
+    /// Scoped API key permission:
+    ///
+    /// - `EdgeScript.Statistics`
     ///
     /// Returns: Returns the statistics for the Edge Script with the given ID
     ///
     /// `GET /compute/script/{id}/statistics`
-    pub async fn get_edge_script_statistics(
-        &self,
-        id: i64,
-        query: &GetEdgeScriptStatisticsQuery,
-    ) -> crate::Result<EdgeScriptStatisticsModel> {
-        let request = self.transport.request_with_query(
-            reqwest::Method::GET,
-            &format!(
-                "/compute/script/{}/statistics",
-                crate::transport::segment(id)
-            ),
-            query,
-        )?;
-        self.transport.json(request).await
-    }
+    pub async fn get_edge_script_statistics(&self, id: i64, query: &GetEdgeScriptStatisticsQuery) -> crate::Result<EdgeScriptStatisticsModel> {
+let request = self.transport.request_with_query(reqwest::Method::GET, &format!("/compute/script/{}/statistics", crate::transport::segment(id)), query)?;
+self.transport.json(request).await
+}
 
     /// List Edge Scripts
+    ///
+    /// Scoped API key permissions (any one of):
+    ///
+    /// - `EdgeScript.Read`
+    /// - `EdgeScript.Update`
     ///
     /// Returns: The list of scripts on the account.
     ///
     /// `GET /compute/script`
-    pub async fn list_edge_scripts(
-        &self,
-        query: &ListEdgeScriptsQuery,
-    ) -> crate::Result<PaginationListModelOfEdgeScriptModel> {
-        let request =
-            self.transport
-                .request_with_query(reqwest::Method::GET, "/compute/script", query)?;
-        self.transport
-            .json_list(request, crate::transport::ListShape::Page("Items"))
-            .await
-    }
+    pub async fn list_edge_scripts(&self, query: &ListEdgeScriptsQuery) -> crate::Result<PaginationListModelOfEdgeScriptModel> {
+let request = self.transport.request_with_query(reqwest::Method::GET, "/compute/script", query)?;
+self.transport.json_list(request, crate::transport::ListShape::Page("Items")).await
+}
 
     /// Add Edge Script
+    ///
+    /// Scoped API key permission:
+    ///
+    /// - `EdgeScript.Create`
     ///
     /// Returns: The script was successfully added
     ///
     /// `POST /compute/script`
-    pub async fn add_edge_script(
-        &self,
-        body: &AddEdgeScriptModel,
-    ) -> crate::Result<EdgeScriptModel> {
-        let request = self
-            .transport
-            .request(reqwest::Method::POST, "/compute/script")
-            .json(body);
-        self.transport.json(request).await
-    }
+    pub async fn add_edge_script(&self, body: &AddEdgeScriptModel) -> crate::Result<EdgeScriptModel> {
+let request = self.transport.request(reqwest::Method::POST, "/compute/script").json(body);
+self.transport.json(request).await
+}
 
     /// Rotate Deployment Key
     ///
+    /// Scoped API key permission:
+    ///
+    /// - `EdgeScript.Update`
+    ///
     /// `POST /compute/script/{id}/deploymentKey/rotate`
     pub async fn rotate_deployment_key(&self, id: i64) -> crate::Result<()> {
-        let request = self.transport.request(
-            reqwest::Method::POST,
-            &format!(
-                "/compute/script/{}/deploymentKey/rotate",
-                crate::transport::segment(id)
-            ),
-        );
-        self.transport.empty(request).await
-    }
+let request = self.transport.request(reqwest::Method::POST, &format!("/compute/script/{}/deploymentKey/rotate", crate::transport::segment(id)));
+self.transport.empty(request).await
+}
 
     /// Add Variable
+    ///
+    /// Scoped API key permission:
+    ///
+    /// - `EdgeScript.Update`
     ///
     /// Returns: The script with the requested ID
     ///
     /// `POST /compute/script/{id}/variables/add`
-    pub async fn add_variable(
-        &self,
-        id: i64,
-        body: &AddEdgeScriptVariableModel,
-    ) -> crate::Result<EdgeScriptVariableModel> {
-        let request = self
-            .transport
-            .request(
-                reqwest::Method::POST,
-                &format!(
-                    "/compute/script/{}/variables/add",
-                    crate::transport::segment(id)
-                ),
-            )
-            .json(body);
-        self.transport.json(request).await
-    }
+    pub async fn add_variable(&self, id: i64, body: &AddEdgeScriptVariableModel) -> crate::Result<EdgeScriptVariableModel> {
+let request = self.transport.request(reqwest::Method::POST, &format!("/compute/script/{}/variables/add", crate::transport::segment(id))).json(body);
+self.transport.json(request).await
+}
 
     /// Get Variable
+    ///
+    /// Scoped API key permissions (any one of):
+    ///
+    /// - `EdgeScript.Read`
+    /// - `EdgeScript.Update`
     ///
     /// Returns: The script with the requested ID
     ///
     /// `GET /compute/script/{id}/variables/{variableId}`
-    pub async fn get_variable(
-        &self,
-        id: i64,
-        variable_id: i64,
-    ) -> crate::Result<EdgeScriptVariableModel> {
-        let request = self.transport.request(
-            reqwest::Method::GET,
-            &format!(
-                "/compute/script/{}/variables/{}",
-                crate::transport::segment(id),
-                crate::transport::segment(variable_id)
-            ),
-        );
-        self.transport.json(request).await
-    }
+    pub async fn get_variable(&self, id: i64, variable_id: i64) -> crate::Result<EdgeScriptVariableModel> {
+let request = self.transport.request(reqwest::Method::GET, &format!("/compute/script/{}/variables/{}", crate::transport::segment(id), crate::transport::segment(variable_id)));
+self.transport.json(request).await
+}
 
     /// Update Variable
+    ///
+    /// Scoped API key permission:
+    ///
+    /// - `EdgeScript.Update`
     ///
     /// Returns: The script with the requested ID
     ///
     /// `POST /compute/script/{id}/variables/{variableId}`
-    pub async fn update_variable(
-        &self,
-        id: i64,
-        variable_id: i64,
-        body: &UpdateEdgeScriptVariableModel,
-    ) -> crate::Result<EdgeScriptVariableModel> {
-        let request = self
-            .transport
-            .request(
-                reqwest::Method::POST,
-                &format!(
-                    "/compute/script/{}/variables/{}",
-                    crate::transport::segment(id),
-                    crate::transport::segment(variable_id)
-                ),
-            )
-            .json(body);
-        self.transport.json(request).await
-    }
+    pub async fn update_variable(&self, id: i64, variable_id: i64, body: &UpdateEdgeScriptVariableModel) -> crate::Result<EdgeScriptVariableModel> {
+let request = self.transport.request(reqwest::Method::POST, &format!("/compute/script/{}/variables/{}", crate::transport::segment(id), crate::transport::segment(variable_id))).json(body);
+self.transport.json(request).await
+}
 
     /// Delete Variable
     ///
+    /// Scoped API key permission:
+    ///
+    /// - `EdgeScript.Update`
+    ///
     /// `DELETE /compute/script/{id}/variables/{variableId}`
     pub async fn delete_variable(&self, id: i64, variable_id: i64) -> crate::Result<()> {
-        let request = self.transport.request(
-            reqwest::Method::DELETE,
-            &format!(
-                "/compute/script/{}/variables/{}",
-                crate::transport::segment(id),
-                crate::transport::segment(variable_id)
-            ),
-        );
-        self.transport.empty(request).await
-    }
+let request = self.transport.request(reqwest::Method::DELETE, &format!("/compute/script/{}/variables/{}", crate::transport::segment(id), crate::transport::segment(variable_id)));
+self.transport.empty(request).await
+}
 
     /// Upsert Variable
+    ///
+    /// Scoped API key permission:
+    ///
+    /// - `EdgeScript.Update`
     ///
     /// Returns: The variable was created
     ///
     /// `PUT /compute/script/{id}/variables`
-    pub async fn upsert_variable(
-        &self,
-        id: i64,
-        body: &UpsertEdgeScriptVariableModel,
-    ) -> crate::Result<Option<EdgeScriptVariableModel>> {
-        let request = self
-            .transport
-            .request(
-                reqwest::Method::PUT,
-                &format!(
-                    "/compute/script/{}/variables",
-                    crate::transport::segment(id)
-                ),
-            )
-            .json(body);
-        self.transport.json(request).await
-    }
+    pub async fn upsert_variable(&self, id: i64, body: &UpsertEdgeScriptVariableModel) -> crate::Result<Option<EdgeScriptVariableModel>> {
+let request = self.transport.request(reqwest::Method::PUT, &format!("/compute/script/{}/variables", crate::transport::segment(id))).json(body);
+self.transport.json(request).await
+}
 
     /// List Secrets
+    ///
+    /// Scoped API key permissions (any one of):
+    ///
+    /// - `EdgeScript.Read`
+    /// - `EdgeScript.Update`
     ///
     /// Returns: The list of secrets for the script.
     ///
     /// `GET /compute/script/{id}/secrets`
     pub async fn list_secrets(&self, id: i64) -> crate::Result<ListEdgeScriptSecretsModel> {
-        let request = self.transport.request(
-            reqwest::Method::GET,
-            &format!("/compute/script/{}/secrets", crate::transport::segment(id)),
-        );
-        self.transport.json(request).await
-    }
+let request = self.transport.request(reqwest::Method::GET, &format!("/compute/script/{}/secrets", crate::transport::segment(id)));
+self.transport.json(request).await
+}
 
     /// Upsert Secret
+    ///
+    /// Scoped API key permission:
+    ///
+    /// - `EdgeScript.Update`
     ///
     /// Returns: A new secret was created
     ///
     /// `PUT /compute/script/{id}/secrets`
-    pub async fn upsert_secret(
-        &self,
-        id: i64,
-        body: &EdgeScriptUpsertSecretModel,
-    ) -> crate::Result<Option<EdgeScriptSecretModel>> {
-        let request = self
-            .transport
-            .request(
-                reqwest::Method::PUT,
-                &format!("/compute/script/{}/secrets", crate::transport::segment(id)),
-            )
-            .json(body);
-        self.transport.json(request).await
-    }
+    pub async fn upsert_secret(&self, id: i64, body: &EdgeScriptUpsertSecretModel) -> crate::Result<Option<EdgeScriptSecretModel>> {
+let request = self.transport.request(reqwest::Method::PUT, &format!("/compute/script/{}/secrets", crate::transport::segment(id))).json(body);
+self.transport.json(request).await
+}
 
     /// Add Secret
+    ///
+    /// Scoped API key permission:
+    ///
+    /// - `EdgeScript.Update`
     ///
     /// Returns: The script with the requested ID
     ///
     /// `POST /compute/script/{id}/secrets`
-    pub async fn add_secret(
-        &self,
-        id: i64,
-        body: &EdgeScriptAddSecretModel,
-    ) -> crate::Result<EdgeScriptSecretModel> {
-        let request = self
-            .transport
-            .request(
-                reqwest::Method::POST,
-                &format!("/compute/script/{}/secrets", crate::transport::segment(id)),
-            )
-            .json(body);
-        self.transport.json(request).await
-    }
+    pub async fn add_secret(&self, id: i64, body: &EdgeScriptAddSecretModel) -> crate::Result<EdgeScriptSecretModel> {
+let request = self.transport.request(reqwest::Method::POST, &format!("/compute/script/{}/secrets", crate::transport::segment(id))).json(body);
+self.transport.json(request).await
+}
 
     /// Update Secret
+    ///
+    /// Scoped API key permission:
+    ///
+    /// - `EdgeScript.Update`
     ///
     /// Returns: The script with the requested ID
     ///
     /// `POST /compute/script/{id}/secrets/{secretId}`
-    pub async fn update_secret(
-        &self,
-        id: i64,
-        secret_id: i64,
-        body: &EdgeScriptUpdateSecretModel,
-    ) -> crate::Result<EdgeScriptSecretModel> {
-        let request = self
-            .transport
-            .request(
-                reqwest::Method::POST,
-                &format!(
-                    "/compute/script/{}/secrets/{}",
-                    crate::transport::segment(id),
-                    crate::transport::segment(secret_id)
-                ),
-            )
-            .json(body);
-        self.transport.json(request).await
-    }
+    pub async fn update_secret(&self, id: i64, secret_id: i64, body: &EdgeScriptUpdateSecretModel) -> crate::Result<EdgeScriptSecretModel> {
+let request = self.transport.request(reqwest::Method::POST, &format!("/compute/script/{}/secrets/{}", crate::transport::segment(id), crate::transport::segment(secret_id))).json(body);
+self.transport.json(request).await
+}
 
     /// Delete Secret
     ///
+    /// Scoped API key permission:
+    ///
+    /// - `EdgeScript.Update`
+    ///
     /// `DELETE /compute/script/{id}/secrets/{secretId}`
     pub async fn delete_secret(&self, id: i64, secret_id: i64) -> crate::Result<()> {
-        let request = self.transport.request(
-            reqwest::Method::DELETE,
-            &format!(
-                "/compute/script/{}/secrets/{}",
-                crate::transport::segment(id),
-                crate::transport::segment(secret_id)
-            ),
-        );
-        self.transport.empty(request).await
-    }
+let request = self.transport.request(reqwest::Method::DELETE, &format!("/compute/script/{}/secrets/{}", crate::transport::segment(id), crate::transport::segment(secret_id)));
+self.transport.empty(request).await
+}
 
     /// Get Active Release
+    ///
+    /// Scoped API key permissions (any one of):
+    ///
+    /// - `EdgeScript.Read`
+    /// - `EdgeScript.Update`
     ///
     /// Returns: Currently active release of the script with the requested ID
     ///
     /// `GET /compute/script/{id}/releases/active`
     pub async fn get_active_release(&self, id: i64) -> crate::Result<EdgeScriptReleaseModel> {
-        let request = self.transport.request(
-            reqwest::Method::GET,
-            &format!(
-                "/compute/script/{}/releases/active",
-                crate::transport::segment(id)
-            ),
-        );
-        self.transport.json(request).await
-    }
+let request = self.transport.request(reqwest::Method::GET, &format!("/compute/script/{}/releases/active", crate::transport::segment(id)));
+self.transport.json(request).await
+}
 
     /// Get Releases
+    ///
+    /// Scoped API key permissions (any one of):
+    ///
+    /// - `EdgeScript.Read`
+    /// - `EdgeScript.Update`
     ///
     /// Returns: Published releases of the script with the requested ID
     ///
     /// `GET /compute/script/{id}/releases`
-    pub async fn get_releases(
-        &self,
-        id: i64,
-        query: &GetReleasesQuery,
-    ) -> crate::Result<PaginationListModelOfEdgeScriptReleaseModel> {
-        let request = self.transport.request_with_query(
-            reqwest::Method::GET,
-            &format!("/compute/script/{}/releases", crate::transport::segment(id)),
-            query,
-        )?;
-        self.transport
-            .json_list(request, crate::transport::ListShape::Page("Items"))
-            .await
-    }
+    pub async fn get_releases(&self, id: i64, query: &GetReleasesQuery) -> crate::Result<PaginationListModelOfEdgeScriptReleaseModel> {
+let request = self.transport.request_with_query(reqwest::Method::GET, &format!("/compute/script/{}/releases", crate::transport::segment(id)), query)?;
+self.transport.json_list(request, crate::transport::ListShape::Page("Items")).await
+}
 
     /// Publish Release
+    ///
+    /// Scoped API key permission:
+    ///
+    /// - `EdgeScript.Update`
     ///
     /// `POST /compute/script/{id}/publish`
-    pub async fn publish_release(
-        &self,
-        id: i64,
-        body: &PublishEdgeScriptModel,
-    ) -> crate::Result<()> {
-        let request = self
-            .transport
-            .request(
-                reqwest::Method::POST,
-                &format!("/compute/script/{}/publish", crate::transport::segment(id)),
-            )
-            .json(body);
-        self.transport.empty(request).await
-    }
+    pub async fn publish_release(&self, id: i64, body: &PublishEdgeScriptModel) -> crate::Result<()> {
+let request = self.transport.request(reqwest::Method::POST, &format!("/compute/script/{}/publish", crate::transport::segment(id))).json(body);
+self.transport.empty(request).await
+}
 
     /// Publish Release
     ///
+    /// Scoped API key permission:
+    ///
+    /// - `EdgeScript.Update`
+    ///
     /// `POST /compute/script/{id}/publish/{uuid}`
-    pub async fn publish_release_by_uuid(
-        &self,
-        id: i64,
-        uuid: &str,
-        body: &PublishEdgeScriptModel,
-    ) -> crate::Result<()> {
-        let request = self
-            .transport
-            .request(
-                reqwest::Method::POST,
-                &format!(
-                    "/compute/script/{}/publish/{}",
-                    crate::transport::segment(id),
-                    crate::transport::segment(uuid)
-                ),
-            )
-            .json(body);
-        self.transport.empty(request).await
-    }
+    pub async fn publish_release_by_uuid(&self, id: i64, uuid: &str, body: &PublishEdgeScriptModel) -> crate::Result<()> {
+let request = self.transport.request(reqwest::Method::POST, &format!("/compute/script/{}/publish/{}", crate::transport::segment(id), crate::transport::segment(uuid))).json(body);
+self.transport.empty(request).await
+}
+
+    /// List Edge Script logs
+    ///
+    /// Returns the logs of an Edge Script for the current UTC date.
+    ///
+    /// Accepts an account API key or a scoped API key in the `AccessKey` header. Scoped API key permission:
+    ///
+    /// - `EdgeScript.Logs`
+    ///
+    /// Returns: The matching log entries.
+    ///
+    /// `GET /{scriptId}`
+    pub async fn list_edge_script_logs(&self, script_id: i64, query: &ListEdgeScriptLogsQuery) -> crate::Result<EdgeScriptLogsResponse> {
+let request = self.transport.request_with_query(reqwest::Method::GET, &format!("/{}", crate::transport::segment(script_id)), query)?;
+self.transport.json(request).await
+}
+
+    /// List Edge Script logs for a date
+    ///
+    /// Returns the logs of an Edge Script for the given UTC date. A date that can't be parsed falls back to the current UTC date.
+    ///
+    /// Accepts an account API key or a scoped API key in the `AccessKey` header. Scoped API key permission:
+    ///
+    /// - `EdgeScript.Logs`
+    ///
+    /// Returns: The matching log entries.
+    ///
+    /// `GET /{scriptId}/{date}`
+    pub async fn list_edge_script_logs_for_date(&self, script_id: i64, date: &str, query: &ListEdgeScriptLogsForDateQuery) -> crate::Result<EdgeScriptLogsResponse> {
+let request = self.transport.request_with_query(reqwest::Method::GET, &format!("/{}/{}", crate::transport::segment(script_id), crate::transport::segment(date)), query)?;
+self.transport.json(request).await
+}
+
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -483,30 +408,18 @@ pub struct ApiErrorData {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct EdgeScriptStatisticsModel {
-    #[serde(
-        rename = "TotalRequestsServed",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "TotalRequestsServed", skip_serializing_if = "Option::is_none")]
     pub total_requests_served: Option<i64>,
     #[serde(rename = "TotalCpuUsed", skip_serializing_if = "Option::is_none")]
     pub total_cpu_used: Option<f64>,
     /// A decimal number, parsed as `f64` (about 15 significant digits).
     #[serde(rename = "TotalMonthlyCost", skip_serializing_if = "Option::is_none")]
     pub total_monthly_cost: Option<f64>,
-    #[serde(
-        rename = "AverageCpuTimePerExecution",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "AverageCpuTimePerExecution", skip_serializing_if = "Option::is_none")]
     pub average_cpu_time_per_execution: Option<f64>,
-    #[serde(
-        rename = "RequestsServedChart",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "RequestsServedChart", skip_serializing_if = "Option::is_none")]
     pub requests_served_chart: Option<std::collections::HashMap<String, f64>>,
-    #[serde(
-        rename = "AverageCpuTimeChart",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "AverageCpuTimeChart", skip_serializing_if = "Option::is_none")]
     pub average_cpu_time_chart: Option<std::collections::HashMap<String, f64>>,
     #[serde(rename = "TotalCpuTimeChart", skip_serializing_if = "Option::is_none")]
     pub total_cpu_time_chart: Option<std::collections::HashMap<String, f64>>,
@@ -522,16 +435,13 @@ pub struct EdgeScriptModel {
     #[serde(rename = "LastModified", skip_serializing_if = "Option::is_none")]
     pub last_modified: Option<String>,
     /// 0 = DNS
-    /// 1 = CDN
+    /// 1 = Standalone
     /// 2 = Middleware
     #[serde(rename = "ScriptType", skip_serializing_if = "Option::is_none")]
     pub script_type: Option<EdgeScriptTypes>,
     #[serde(rename = "CurrentReleaseId", skip_serializing_if = "Option::is_none")]
     pub current_release_id: Option<i64>,
-    #[serde(
-        rename = "EdgeScriptVariables",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "EdgeScriptVariables", skip_serializing_if = "Option::is_none")]
     pub edge_script_variables: Option<Vec<EdgeScriptVariableModel>>,
     #[serde(rename = "Deleted", skip_serializing_if = "Option::is_none")]
     pub deleted: Option<bool>,
@@ -552,10 +462,7 @@ pub struct EdgeScriptModel {
     /// A decimal number, parsed as `f64` (about 15 significant digits).
     #[serde(rename = "MonthlyCost", skip_serializing_if = "Option::is_none")]
     pub monthly_cost: Option<f64>,
-    #[serde(
-        rename = "MonthlyRequestCount",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "MonthlyRequestCount", skip_serializing_if = "Option::is_none")]
     pub monthly_request_count: Option<i64>,
     #[serde(rename = "MonthlyCpuTime", skip_serializing_if = "Option::is_none")]
     pub monthly_cpu_time: Option<i64>,
@@ -563,7 +470,7 @@ pub struct EdgeScriptModel {
 
 int_enum! {
     /// 0 = DNS
-    /// 1 = CDN
+    /// 1 = Standalone
     /// 2 = Middleware
     EdgeScriptTypes {
         Dns = 0,
@@ -603,10 +510,7 @@ pub struct SourceCodeIntegrationModel {
     pub integration_id: Option<i64>,
     #[serde(rename = "RepositorySettings", skip_serializing_if = "Option::is_none")]
     pub repository_settings: Option<SourceCodeRepositorySettingsModel>,
-    #[serde(
-        rename = "DeployConfiguration",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "DeployConfiguration", skip_serializing_if = "Option::is_none")]
     pub deploy_configuration: Option<DeployConfigurationModel>,
 }
 
@@ -668,7 +572,7 @@ pub struct UpdateEdgeScriptModel {
     #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     /// 0 = DNS
-    /// 1 = CDN
+    /// 1 = Standalone
     /// 2 = Middleware
     #[serde(rename = "ScriptType", skip_serializing_if = "Option::is_none")]
     pub script_type: Option<EdgeScriptTypes>,
@@ -814,14 +718,11 @@ pub struct AddEdgeScriptModel {
     #[serde(rename = "Code", skip_serializing_if = "Option::is_none")]
     pub code: Option<String>,
     /// 0 = DNS
-    /// 1 = CDN
+    /// 1 = Standalone
     /// 2 = Middleware
     #[serde(rename = "ScriptType", skip_serializing_if = "Option::is_none")]
     pub script_type: Option<EdgeScriptTypes>,
-    #[serde(
-        rename = "CreateLinkedPullZone",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "CreateLinkedPullZone", skip_serializing_if = "Option::is_none")]
     pub create_linked_pull_zone: Option<bool>,
     #[serde(rename = "LinkedPullZoneName", skip_serializing_if = "Option::is_none")]
     pub linked_pull_zone_name: Option<String>,
@@ -836,14 +737,44 @@ pub struct UpdateEdgeScriptCodeModel {
     pub code: Option<String>,
 }
 
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EdgeScriptLogEntry {
+    /// Unique identifier of the log entry.
+    #[serde(rename = "logId", skip_serializing_if = "Option::is_none")]
+    pub log_id: Option<String>,
+    /// Time the log entry was written, as a Unix timestamp in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub timestamp: Option<i64>,
+    /// The logged message.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub log: Option<String>,
+    /// Labels attached to the log entry (ServerZone, Type, Level).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub labels: Option<std::collections::HashMap<String, String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EdgeScriptLogsResponse {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub logs: Option<Vec<EdgeScriptLogEntry>>,
+    /// Whether more log entries matched than were returned.
+    #[serde(rename = "hasMoreData", skip_serializing_if = "Option::is_none")]
+    pub has_more_data: Option<bool>,
+    /// Token of the first log entry after this page. Empty when there is none.
+    #[serde(rename = "continuationToken", skip_serializing_if = "Option::is_none")]
+    pub continuation_token: Option<String>,
+    /// Token of the first log entry in this page.
+    #[serde(rename = "startToken", skip_serializing_if = "Option::is_none")]
+    pub start_token: Option<String>,
+}
+
 /// Query parameters for [`ComputeClient::delete_edge_script`].
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
 pub struct DeleteEdgeScriptQuery {
     /// Deletes all pull zones linked to this edge script if true, otherwise changes origin to landing page
-    #[serde(
-        rename = "deleteLinkedPullZones",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "deleteLinkedPullZones", skip_serializing_if = "Option::is_none")]
     pub delete_linked_pull_zones: Option<bool>,
 }
 
@@ -882,10 +813,7 @@ pub struct ListEdgeScriptsQuery {
     #[serde(rename = "search", skip_serializing_if = "Option::is_none")]
     pub search: Option<String>,
     /// Include linked pullzones
-    #[serde(
-        rename = "includeLinkedPullzones",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "includeLinkedPullzones", skip_serializing_if = "Option::is_none")]
     pub include_linked_pullzones: Option<bool>,
     /// Filter by linked integration
     #[serde(rename = "integrationId", skip_serializing_if = "Option::is_none")]
@@ -900,3 +828,85 @@ pub struct GetReleasesQuery {
     #[serde(rename = "perPage", skip_serializing_if = "Option::is_none")]
     pub per_page: Option<i32>,
 }
+
+str_enum! {
+    ListEdgeScriptLogsQueryOrder {
+        Asc = "asc",
+        Desc = "desc",
+    }
+}
+
+str_enum! {
+    ListEdgeScriptLogsQueryType {
+        Json = "json",
+        Raw = "raw",
+    }
+}
+
+/// Query parameters for [`ComputeClient::list_edge_script_logs`].
+#[derive(Debug, Clone, Default, PartialEq, Serialize)]
+pub struct ListEdgeScriptLogsQuery {
+    /// Maximum number of log entries to return. Defaults to 200, capped at 10000.
+    #[serde(rename = "logsToReturn", skip_serializing_if = "Option::is_none")]
+    pub logs_to_return: Option<i64>,
+    /// Sort order by timestamp. Defaults to desc.
+    #[serde(rename = "order", skip_serializing_if = "Option::is_none")]
+    pub order: Option<ListEdgeScriptLogsQueryOrder>,
+    /// When false, entries outside the requested date are also returned. Defaults to true.
+    #[serde(rename = "filterByDate", skip_serializing_if = "Option::is_none")]
+    pub filter_by_date: Option<bool>,
+    /// Response format. Defaults to json. raw returns the whole day as plain text, oldest first, and ignores logsToReturn, order and filterByDate.
+    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<ListEdgeScriptLogsQueryType>,
+    /// Only return log entries whose ServerZone label matches one of these comma-separated values.
+    #[serde(rename = "ServerZone", skip_serializing_if = "Option::is_none")]
+    pub server_zone: Option<String>,
+    /// Only return log entries whose Type label matches one of these comma-separated values.
+    #[serde(rename = "Type", skip_serializing_if = "Option::is_none")]
+    pub r#type_: Option<String>,
+    /// Only return log entries whose Level label matches one of these comma-separated values.
+    #[serde(rename = "Level", skip_serializing_if = "Option::is_none")]
+    pub level: Option<String>,
+}
+
+str_enum! {
+    ListEdgeScriptLogsForDateQueryOrder {
+        Asc = "asc",
+        Desc = "desc",
+    }
+}
+
+str_enum! {
+    ListEdgeScriptLogsForDateQueryType {
+        Json = "json",
+        Raw = "raw",
+    }
+}
+
+/// Query parameters for [`ComputeClient::list_edge_script_logs_for_date`].
+#[derive(Debug, Clone, Default, PartialEq, Serialize)]
+pub struct ListEdgeScriptLogsForDateQuery {
+    /// Maximum number of log entries to return. Defaults to 200, capped at 10000.
+    #[serde(rename = "logsToReturn", skip_serializing_if = "Option::is_none")]
+    pub logs_to_return: Option<i64>,
+    /// Sort order by timestamp. Defaults to desc.
+    #[serde(rename = "order", skip_serializing_if = "Option::is_none")]
+    pub order: Option<ListEdgeScriptLogsForDateQueryOrder>,
+    /// When false, entries outside the requested date are also returned. Defaults to true.
+    #[serde(rename = "filterByDate", skip_serializing_if = "Option::is_none")]
+    pub filter_by_date: Option<bool>,
+    /// Response format. Defaults to json. raw returns the whole day as plain text, oldest first, and ignores logsToReturn, order and filterByDate.
+    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<ListEdgeScriptLogsForDateQueryType>,
+    /// Only return log entries whose ServerZone label matches one of these comma-separated values.
+    #[serde(rename = "ServerZone", skip_serializing_if = "Option::is_none")]
+    pub server_zone: Option<String>,
+    /// Only return log entries whose Type label matches one of these comma-separated values.
+    #[serde(rename = "Type", skip_serializing_if = "Option::is_none")]
+    pub r#type_: Option<String>,
+    /// Only return log entries whose Level label matches one of these comma-separated values.
+    #[serde(rename = "Level", skip_serializing_if = "Option::is_none")]
+    pub level: Option<String>,
+}
+
+

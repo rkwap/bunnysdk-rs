@@ -9,7 +9,7 @@
       "url": "https://docs.bunny.net",
       "email": "support@bunny.net"
     },
-    "version": "1.6.21"
+    "version": "1.6.30"
   },
   "servers": [
     {
@@ -23,7 +23,7 @@
           "Manage Collections"
         ],
         "summary": "Get Collection",
-        "description": "Returns the details of a collection. Collections can group both videos and live streams, reflected separately in VideoCount and LiveStreamCount; PreviewImageUrls only reflects the videos in the collection.",
+        "description": "Returns the details of a collection. Collections can group both videos and live streams, reflected separately in VideoCount and LiveStreamCount; PreviewImageUrls only reflects the videos in the collection.\n\nScoped API key permissions (any one of):\n\n- `VideoLibrary.Read`\n- `VideoLibrary.Update`",
         "operationId": "Collection_GetCollection",
         "parameters": [
           {
@@ -88,6 +88,9 @@
         },
         "security": [
           {
+            "ScopedApiKey": []
+          },
+          {
             "AccessKey": []
           }
         ]
@@ -97,6 +100,7 @@
           "Manage Collections"
         ],
         "summary": "Update Collection",
+        "description": "Scoped API key permission:\n\n- `VideoLibrary.Update`",
         "operationId": "Collection_UpdateCollection",
         "parameters": [
           {
@@ -197,6 +201,9 @@
         },
         "security": [
           {
+            "ScopedApiKey": []
+          },
+          {
             "AccessKey": []
           }
         ]
@@ -206,7 +213,7 @@
           "Manage Collections"
         ],
         "summary": "Delete Collection",
-        "description": "Permanently deletes the collection together with every video and live stream it contains — nothing is moved out of the collection first, it is deleted along with it. Fails with 400 if the collection contains a currently running live stream; stop it before deleting the collection. This cannot be undone.",
+        "description": "Permanently deletes the collection together with every video and live stream it contains — nothing is moved out of the collection first, it is deleted along with it. Fails with 400 if the collection contains a currently running live stream, or one that a publisher is connected to (in preview too); stop it, or stop publishing to it, before deleting the collection. This cannot be undone.\n\nScoped API key permission:\n\n- `VideoLibrary.Delete`",
         "operationId": "Collection_DeleteCollection",
         "parameters": [
           {
@@ -291,9 +298,22 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Whether a publisher is connected to its live streams could not be checked right now. Nothing was deleted and the request can be retried.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusModel"
+                }
+              }
+            }
           }
         },
         "security": [
+          {
+            "ScopedApiKey": []
+          },
           {
             "AccessKey": []
           }
@@ -306,7 +326,7 @@
           "Manage Collections"
         ],
         "summary": "Get Collection List",
-        "description": "Returns a paginated list of collections for the library. Collections can group both videos and live streams, reflected separately in VideoCount and LiveStreamCount; preview thumbnails only reflect the videos in each collection. When includeThumbnails is true, preview thumbnails are only populated for the first 60 collections of the returned page — later items in a larger page are returned without thumbnails.",
+        "description": "Returns a paginated list of collections for the library. Collections can group both videos and live streams, reflected separately in VideoCount and LiveStreamCount; preview thumbnails only reflect the videos in each collection. When includeThumbnails is true, preview thumbnails are only populated for the first 60 collections of the returned page — later items in a larger page are returned without thumbnails.\n\nScoped API key permissions (any one of):\n\n- `VideoLibrary.Read`\n- `VideoLibrary.Update`",
         "operationId": "Collection_List",
         "parameters": [
           {
@@ -398,9 +418,22 @@
           },
           "500": {
             "description": "Internal Server Error"
+          },
+          "404": {
+            "description": "The requested video library was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusModel"
+                }
+              }
+            }
           }
         },
         "security": [
+          {
+            "ScopedApiKey": []
+          },
           {
             "AccessKey": []
           }
@@ -411,6 +444,7 @@
           "Manage Collections"
         ],
         "summary": "Create Collection",
+        "description": "Scoped API key permissions (any one of):\n\n- `VideoLibrary.Create`\n- `VideoLibrary.Update`",
         "operationId": "Collection_CreateCollection",
         "parameters": [
           {
@@ -480,9 +514,22 @@
           },
           "500": {
             "description": "Internal Server Error"
+          },
+          "404": {
+            "description": "The requested video library was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusModel"
+                }
+              }
+            }
           }
         },
         "security": [
+          {
+            "ScopedApiKey": []
+          },
           {
             "AccessKey": []
           }
@@ -495,7 +542,7 @@
           "Encoding Statistics"
         ],
         "summary": "Get Encoding Statistics",
-        "description": "Returns video encoding seconds for the library, split into premium and free tier. Each includes billable (normalized) and output seconds over time, plus totals by video codec, resolution, and JIT vs standard encoding. Data is available starting 2026-06-15.",
+        "description": "Returns video encoding seconds for the library, split into premium and free tier. Each includes billable (normalized) and output seconds over time, plus totals by video codec, resolution, and JIT vs standard encoding. Data is available starting 2026-06-15.\n\nScoped API key permission:\n\n- `VideoLibrary.Statistics`",
         "operationId": "EncodingStatistics_GetEncodingStatistics",
         "parameters": [
           {
@@ -632,6 +679,9 @@
         },
         "security": [
           {
+            "ScopedApiKey": []
+          },
+          {
             "AccessKey": []
           }
         ]
@@ -643,6 +693,7 @@
           "Manage Videos"
         ],
         "summary": "Get Video",
+        "description": "Scoped API key permissions (any one of):\n\n- `VideoLibrary.Read`\n- `VideoLibrary.Update`",
         "operationId": "Video_GetVideo",
         "parameters": [
           {
@@ -697,6 +748,9 @@
         },
         "security": [
           {
+            "ScopedApiKey": []
+          },
+          {
             "AccessKey": []
           }
         ]
@@ -706,6 +760,7 @@
           "Manage Videos"
         ],
         "summary": "Update Video",
+        "description": "Scoped API key permission:\n\n- `VideoLibrary.Update`",
         "operationId": "Video_UpdateVideo",
         "parameters": [
           {
@@ -796,6 +851,9 @@
         },
         "security": [
           {
+            "ScopedApiKey": []
+          },
+          {
             "AccessKey": []
           }
         ]
@@ -805,7 +863,7 @@
           "Manage Videos"
         ],
         "summary": "Delete Video",
-        "description": "Deletes the video. This cannot be undone. The video stops appearing in lookups right away, but playback may still be possible for some time afterward before access is fully revoked.",
+        "description": "Deletes the video. This cannot be undone. The video stops appearing in lookups right away, but playback may still be possible for some time afterward before access is fully revoked.\n\nScoped API key permission:\n\n- `VideoLibrary.Delete`",
         "operationId": "Video_DeleteVideo",
         "parameters": [
           {
@@ -884,6 +942,9 @@
         },
         "security": [
           {
+            "ScopedApiKey": []
+          },
+          {
             "AccessKey": []
           }
         ]
@@ -893,6 +954,7 @@
           "Manage Videos"
         ],
         "summary": "Upload Video",
+        "description": "Scoped API key permissions (any one of):\n\n- `VideoLibrary.Create`\n- `VideoLibrary.Update`",
         "operationId": "Video_UploadVideo",
         "parameters": [
           {
@@ -1095,6 +1157,9 @@
         },
         "security": [
           {
+            "ScopedApiKey": []
+          },
+          {
             "AccessKey": []
           }
         ]
@@ -1106,7 +1171,7 @@
           "Manage Videos"
         ],
         "summary": "Get Video Heatmap",
-        "description": "Returns the attention heatmap for a specific video, showing relative viewer interest across the timeline. May be unavailable if the feature is disabled or there isn't enough viewing data.",
+        "description": "Returns the attention heatmap for a specific video, showing relative viewer interest across the timeline. May be unavailable if the feature is disabled or there isn't enough viewing data.\n\nScoped API key permissions (any one of):\n\n- `VideoLibrary.Read`\n- `VideoLibrary.Update`",
         "operationId": "Video_GetVideoHeatmap",
         "parameters": [
           {
@@ -1160,6 +1225,9 @@
           }
         },
         "security": [
+          {
+            "ScopedApiKey": []
+          },
           {
             "AccessKey": []
           }
@@ -1338,7 +1406,7 @@
           "Manage Videos"
         ],
         "summary": "Get Video Statistics",
-        "description": "Returns time-series views and watch time, plus country-level aggregates, at the library level or for a specific video. Control the time window with dateFrom/dateTo and the granularity with hourly. Statistics are available for the last 1 year. Basic safeguards prevent spam and bot inflation by de-duplicating sessions and ignoring obviously invalid events.",
+        "description": "Returns time-series views and watch time, plus country-level aggregates, at the library level or for a specific video. Control the time window with dateFrom/dateTo and the granularity with hourly. Statistics are available for the last 1 year. Basic safeguards prevent spam and bot inflation by de-duplicating sessions and ignoring obviously invalid events.\n\nScoped API key permission:\n\n- `VideoLibrary.Statistics`",
         "operationId": "Video_GetVideoStatistics",
         "parameters": [
           {
@@ -1435,6 +1503,9 @@
         },
         "security": [
           {
+            "ScopedApiKey": []
+          },
+          {
             "AccessKey": []
           }
         ]
@@ -1446,7 +1517,7 @@
           "Manage Videos"
         ],
         "summary": "Reencode Video",
-        "description": "Re-encodes the video from its stored original file. Requires the original file to still be present in storage. If the library has transcribing enabled, this also re-queues (and re-bills) transcription.",
+        "description": "Re-encodes the video from its stored original file. Requires the original file to still be present in storage. If the library has transcribing enabled, this also re-queues (and re-bills) transcription.\n\nScoped API key permission:\n\n- `VideoLibrary.Update`",
         "operationId": "Video_ReencodeVideo",
         "parameters": [
           {
@@ -1521,6 +1592,9 @@
         },
         "security": [
           {
+            "ScopedApiKey": []
+          },
+          {
             "AccessKey": []
           }
         ]
@@ -1532,7 +1606,7 @@
           "Manage Videos"
         ],
         "summary": "Add output codec to video",
-        "description": "Encodes and adds an additional output codec to an already-encoded video. Requires Premium Encoding to be enabled for the library and the codec to already be enabled for the library, and fails if the original source file is missing or the codec was already processed.",
+        "description": "Encodes and adds an additional output codec to an already-encoded video. Requires Premium Encoding to be enabled for the library and the codec to already be enabled for the library, and fails if the original source file is missing or the codec was already processed.\n\nScoped API key permission:\n\n- `VideoLibrary.Update`",
         "operationId": "Video_ReencodeUsingCodec",
         "parameters": [
           {
@@ -1618,6 +1692,9 @@
         },
         "security": [
           {
+            "ScopedApiKey": []
+          },
+          {
             "AccessKey": []
           }
         ]
@@ -1629,7 +1706,7 @@
           "Manage Videos"
         ],
         "summary": "Repackage Video",
-        "description": "Repackages the video from its existing .ts/.m4s segments without re-transcoding, primarily used to apply Enterprise DRM.",
+        "description": "Repackages the video from its existing .ts/.m4s segments without re-transcoding, primarily used to apply Enterprise DRM.\n\nScoped API key permission:\n\n- `VideoLibrary.Update`",
         "operationId": "Video_Repackage",
         "parameters": [
           {
@@ -1676,7 +1753,7 @@
             }
           },
           "400": {
-            "description": "Enterprise DRM is disabled for the library, repackaging not available"
+            "description": "Enterprise DRM is disabled for the library, or the video is trimmed; repackaging not available"
           },
           "404": {
             "description": "The requested video was not found"
@@ -1707,6 +1784,9 @@
         },
         "security": [
           {
+            "ScopedApiKey": []
+          },
+          {
             "AccessKey": []
           }
         ]
@@ -1718,6 +1798,7 @@
           "Manage Videos"
         ],
         "summary": "List Videos",
+        "description": "Scoped API key permissions (any one of):\n\n- `VideoLibrary.Read`\n- `VideoLibrary.Update`",
         "operationId": "Video_List",
         "parameters": [
           {
@@ -1778,7 +1859,7 @@
           {
             "name": "orderBy",
             "in": "query",
-            "description": "The field to order results by. Possible values: date, title — any other value falls back to date.",
+            "description": "The field to order results by. Possible values: date (newest first), title (A-Z), size (largest first), duration (longest first) — any other value falls back to date. If size or duration ordering is not available for the library, the request returns 400 Bad Request.",
             "schema": {
               "type": "string",
               "default": "date",
@@ -1799,7 +1880,7 @@
             }
           },
           "400": {
-            "description": "Search is not available for this library",
+            "description": "Search, or ordering by size or duration, is not available for this library",
             "content": {
               "application/json": {
                 "schema": {
@@ -1830,9 +1911,22 @@
                 }
               }
             }
+          },
+          "404": {
+            "description": "The requested video library was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusModel"
+                }
+              }
+            }
           }
         },
         "security": [
+          {
+            "ScopedApiKey": []
+          },
           {
             "AccessKey": []
           }
@@ -1843,6 +1937,7 @@
           "Manage Videos"
         ],
         "summary": "Create Video",
+        "description": "Scoped API key permissions (any one of):\n\n- `VideoLibrary.Create`\n- `VideoLibrary.Update`",
         "operationId": "Video_CreateVideo",
         "parameters": [
           {
@@ -1912,9 +2007,22 @@
           },
           "500": {
             "description": "Internal Server Error"
+          },
+          "404": {
+            "description": "The requested video library was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusModel"
+                }
+              }
+            }
           }
         },
         "security": [
+          {
+            "ScopedApiKey": []
+          },
           {
             "AccessKey": []
           }
@@ -1927,7 +2035,7 @@
           "Manage Videos"
         ],
         "summary": "Set Thumbnail",
-        "description": "Sets the video's thumbnail. If thumbnailUrl is omitted, the thumbnail is read from the request body as a raw image upload. If thumbnailUrl is one of thumbnail_1.jpg…thumbnail_5.jpg, an existing auto-generated thumbnail for the video is used instead. Any other value is fetched by the server as a URL, so it must point to a reachable, publicly accessible image.",
+        "description": "Sets the video's thumbnail. If thumbnailUrl is omitted, the thumbnail is read from the request body as a raw image upload. If thumbnailUrl is one of thumbnail_1.jpg…thumbnail_5.jpg, an existing auto-generated thumbnail for the video is used instead. Any other value is fetched by the server as a URL, so it must point to a reachable, publicly accessible image.\n\nScoped API key permission:\n\n- `VideoLibrary.Update`",
         "operationId": "Video_SetThumbnail",
         "parameters": [
           {
@@ -2048,6 +2156,9 @@
         },
         "security": [
           {
+            "ScopedApiKey": []
+          },
+          {
             "AccessKey": []
           }
         ]
@@ -2059,6 +2170,7 @@
           "Manage Videos"
         ],
         "summary": "Fetch Video",
+        "description": "Scoped API key permissions (any one of):\n\n- `VideoLibrary.Create`\n- `VideoLibrary.Update`",
         "operationId": "Video_FetchNewVideo",
         "parameters": [
           {
@@ -2190,6 +2302,9 @@
         },
         "security": [
           {
+            "ScopedApiKey": []
+          },
+          {
             "AccessKey": []
           }
         ]
@@ -2201,6 +2316,7 @@
           "Manage Videos"
         ],
         "summary": "Add Caption",
+        "description": "Scoped API key permission:\n\n- `VideoLibrary.Update`",
         "operationId": "Video_AddCaption",
         "parameters": [
           {
@@ -2311,6 +2427,9 @@
         },
         "security": [
           {
+            "ScopedApiKey": []
+          },
+          {
             "AccessKey": []
           }
         ]
@@ -2320,6 +2439,7 @@
           "Manage Videos"
         ],
         "summary": "Delete Caption",
+        "description": "Scoped API key permission:\n\n- `VideoLibrary.Update`",
         "operationId": "Video_DeleteCaption",
         "parameters": [
           {
@@ -2418,6 +2538,9 @@
         },
         "security": [
           {
+            "ScopedApiKey": []
+          },
+          {
             "AccessKey": []
           }
         ]
@@ -2429,7 +2552,7 @@
           "Manage Videos"
         ],
         "summary": "Transcribe video",
-        "description": "Queues transcription for the video, generating captions. By default this is blocked if the video was already auto-transcribed; set force to true to re-queue (and re-bill) transcription anyway.",
+        "description": "Queues transcription for the video, generating captions. By default this is blocked if the video was already auto-transcribed; set force to true to re-queue (and re-bill) transcription anyway.\n\nScoped API key permission:\n\n- `VideoLibrary.Update`",
         "operationId": "Video_TranscribeVideo",
         "parameters": [
           {
@@ -2540,6 +2663,9 @@
         },
         "security": [
           {
+            "ScopedApiKey": []
+          },
+          {
             "AccessKey": []
           }
         ]
@@ -2551,7 +2677,7 @@
           "Manage Videos"
         ],
         "summary": "Trigger Smart actions",
-        "description": "Queues Smart Actions (title, description, chapters and/or moments generation) for a video that already has captions. This endpoint does not check the video library's Smart Actions setting — requests are accepted, processed and billed for transcription usage even when Smart Actions is disabled for the library. Requires at least one of GenerateTitle, GenerateDescription, GenerateChapters or GenerateMoments, and returns 429 once the library's Smart Actions usage threshold for the video is exceeded.",
+        "description": "Queues Smart Actions (title, description, chapters and/or moments generation) for a video that already has captions. This endpoint does not check the video library's Smart Actions setting — requests are accepted, processed and billed for transcription usage even when Smart Actions is disabled for the library. Requires at least one of GenerateTitle, GenerateDescription, GenerateChapters or GenerateMoments, and returns 429 once the library's Smart Actions usage threshold for the video is exceeded.\n\nScoped API key permission:\n\n- `VideoLibrary.Update`",
         "operationId": "Video_SmartGenerate",
         "parameters": [
           {
@@ -2672,6 +2798,9 @@
         },
         "security": [
           {
+            "ScopedApiKey": []
+          },
+          {
             "AccessKey": []
           }
         ]
@@ -2683,6 +2812,7 @@
           "Manage Videos"
         ],
         "summary": "Video resolutions info",
+        "description": "Scoped API key permissions (any one of):\n\n- `VideoLibrary.Read`\n- `VideoLibrary.Update`",
         "operationId": "Video_GetVideoResolutions",
         "parameters": [
           {
@@ -2737,6 +2867,9 @@
         },
         "security": [
           {
+            "ScopedApiKey": []
+          },
+          {
             "AccessKey": []
           }
         ]
@@ -2748,6 +2881,7 @@
           "Manage Videos"
         ],
         "summary": "Get video storage size info",
+        "description": "Scoped API key permissions (any one of):\n\n- `VideoLibrary.Read`\n- `VideoLibrary.Update`",
         "operationId": "Video_GetVideoStorageSize",
         "parameters": [
           {
@@ -2808,6 +2942,9 @@
         },
         "security": [
           {
+            "ScopedApiKey": []
+          },
+          {
             "AccessKey": []
           }
         ]
@@ -2819,7 +2956,7 @@
           "Manage Videos"
         ],
         "summary": "Cleanup unconfigured resolutions",
-        "description": "Deletes stored resolution files that are no longer configured for the library, or the specific resolutions passed in resolutionsToDelete/allResolutions. This cannot be undone. If the library has 'keep original files' turned off, the original source file is also deleted as part of this cleanup even when deleteOriginal is not set.",
+        "description": "Deletes stored resolution files that are no longer configured for the library, or the specific resolutions passed in resolutionsToDelete/allResolutions. This cannot be undone. If the library has 'keep original files' turned off, the original source file is also deleted as part of this cleanup even when deleteOriginal is not set.\n\nScoped API key permission:\n\n- `VideoLibrary.Delete`",
         "operationId": "Video_DeleteResolutions",
         "parameters": [
           {
@@ -2964,6 +3101,9 @@
         },
         "security": [
           {
+            "ScopedApiKey": []
+          },
+          {
             "AccessKey": []
           }
         ]
@@ -2975,7 +3115,7 @@
           "OEmbed"
         ],
         "summary": "Get oEmbed data",
-        "description": "Implements the oEmbed specification (oembed.com) for bunny.net video embed URLs, allowing third-party sites and tools to auto-generate an embeddable player for a pasted video link. url must be a bunny.net player URL for an existing video — either the legacy player (e.g. \"https://iframe.mediadelivery.net/embed/{libraryId}/{videoId}\") or the new player (e.g. \"https://player.mediadelivery.net/embed/{libraryId}/{videoId}\") — not an arbitrary link. Only the library ID and video ID segments are read, so /play/ URLs are accepted as well as /embed/ ones. For private libraries, the request must satisfy the library's referer restrictions and, separately, a valid token and expires pair if token authentication is enabled — one does not substitute for the other.",
+        "description": "Implements the oEmbed specification (oembed.com) for bunny.net video embed URLs, allowing third-party sites and tools to auto-generate an embeddable player for a pasted video link. url must be a bunny.net player URL for an existing video — either the legacy player (e.g. \"https://iframe.mediadelivery.net/embed/{libraryId}/{videoId}\") or the new player (e.g. \"https://player.mediadelivery.net/embed/{libraryId}/{videoId}\") — not an arbitrary link. Only the library ID and video ID segments are read, so /play/ URLs are accepted as well as /embed/ ones. The returned embed uses the same player host as the url, so a legacy link embeds the legacy player and a new player link embeds the new player. For private libraries, the request must satisfy the library's referer restrictions and, separately, a valid token and expires pair if token authentication is enabled — one does not substitute for the other.",
         "operationId": "OEmbed_GetOEmbed",
         "parameters": [
           {
@@ -4322,6 +4462,11 @@
             "description": "The file name of the thumbnail inside of the storage",
             "nullable": true
           },
+          "playlistUrl": {
+            "type": "string",
+            "description": "The HLS playlist URL returned by Get Video. When CDN token authentication is enabled, request a fresh URL after it expires.",
+            "nullable": true
+          },
           "thumbnailUrl": {
             "type": "string",
             "description": "The CDN URL of the thumbnail",
@@ -4552,6 +4697,67 @@
           }
         }
       },
+      "VideoTrimModel": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "The state of the trim: \"processing\" while it is being carried out, \"applied\" once it is in effect.",
+            "nullable": true
+          },
+          "accuracy": {
+            "type": "string",
+            "description": "How closely the applied range matches the requested one. \"segment\": whole segments are cut from the playlists without re-encoding, so the range is rounded outward to segment boundaries (a few seconds apart).",
+            "nullable": true
+          },
+          "requested": {
+            "description": "The range that was requested.",
+            "nullable": true,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/VideoTrimRangeModel"
+              }
+            ]
+          },
+          "applied": {
+            "description": "The range that is in effect. With \"segment\" accuracy it is the requested range rounded outward to segment boundaries.",
+            "nullable": true,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/VideoTrimRangeModel"
+              }
+            ]
+          },
+          "originalLength": {
+            "type": "integer",
+            "description": "The length of the video before it was trimmed, in seconds.",
+            "format": "int32"
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "When the trim was requested.",
+            "format": "date-time"
+          }
+        }
+      },
+      "VideoTrimRangeModel": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "start": {
+            "type": "number",
+            "description": "Start of the range, in seconds from the start of the untrimmed video.",
+            "format": "double"
+          },
+          "end": {
+            "type": "number",
+            "description": "End of the range, in seconds from the start of the untrimmed video. Null means the end of the video.",
+            "format": "double",
+            "nullable": true
+          }
+        }
+      },
       "MetaTagModel": {
         "type": "object",
         "additionalProperties": false,
@@ -4749,6 +4955,110 @@
             "description": "Marks that the uploaded or fetched file is not video or audio, for example a photo or a document",
             "enum": [
               12
+            ]
+          },
+          {
+            "title": "LiveNoEncoderCapacity",
+            "type": "integer",
+            "description": "Marks that a publish attempt was refused because the ingest region had no free live encoder",
+            "enum": [
+              13
+            ]
+          },
+          {
+            "title": "LiveStreamBlocked",
+            "type": "integer",
+            "description": "Marks that the live stream was blocked, or a publish attempt was refused because it is blocked",
+            "enum": [
+              14
+            ]
+          },
+          {
+            "title": "LiveTooManyIngests",
+            "type": "integer",
+            "description": "Marks that a publish attempt was refused because a primary and a backup ingest were already connected",
+            "enum": [
+              15
+            ]
+          },
+          {
+            "title": "LiveRegionConflict",
+            "type": "integer",
+            "description": "Marks that a publish attempt was refused because its ingest region conflicts with the stream's region",
+            "enum": [
+              16
+            ]
+          },
+          {
+            "title": "LivePublishAfterEnd",
+            "type": "integer",
+            "description": "Marks that a publish attempt was refused because the live stream had already ended",
+            "enum": [
+              17
+            ]
+          },
+          {
+            "title": "LiveMediaStalled",
+            "type": "integer",
+            "description": "Marks that the live output stopped advancing while the publisher stayed connected",
+            "enum": [
+              18
+            ]
+          },
+          {
+            "title": "LiveEncoderLost",
+            "type": "integer",
+            "description": "Marks that the live encoder was lost",
+            "enum": [
+              19
+            ]
+          },
+          {
+            "title": "LiveFailedOverToBackup",
+            "type": "integer",
+            "description": "Marks that the live stream failed over to its backup ingest",
+            "enum": [
+              20
+            ]
+          },
+          {
+            "title": "LiveIngestRejected",
+            "type": "integer",
+            "description": "Marks that the ingest disconnected the publisher because publishing was no longer permitted",
+            "enum": [
+              21
+            ]
+          },
+          {
+            "title": "LiveIngestTimeout",
+            "type": "integer",
+            "description": "Marks that the ingest disconnected a publisher that never sent a usable stream",
+            "enum": [
+              22
+            ]
+          },
+          {
+            "title": "LiveMaxDurationReached",
+            "type": "integer",
+            "description": "Marks that the live stream was stopped at the maximum publishing duration",
+            "enum": [
+              23
+            ]
+          },
+          {
+            "title": "LiveLibraryDisabled",
+            "type": "integer",
+            "description": "Marks that the live stream was stopped because its video library can no longer stream",
+            "enum": [
+              24
+            ]
+          },
+          {
+            "title": "LiveDisconnectTimeout",
+            "type": "integer",
+            "description": "Marks that the live stream was stopped because the publisher did not reconnect in time",
+            "enum": [
+              25
             ]
           }
         ]
@@ -5202,7 +5512,7 @@
           },
           "thumbnailTime": {
             "type": "integer",
-            "description": "Video time in ms to extract the main video thumbnail.",
+            "description": "Video time in ms to extract the main video thumbnail. Clamped to the video length and kept at least 500 ms before the end so a real frame is always extracted; overrides the library's default thumbnail position.",
             "format": "int32",
             "nullable": true
           }
@@ -6379,6 +6689,12 @@
       }
     },
     "securitySchemes": {
+      "ScopedApiKey": {
+        "type": "apiKey",
+        "description": "A scoped API key with one of the permissions listed in the endpoint description.",
+        "name": "AccessKey",
+        "in": "header"
+      },
       "AccessKey": {
         "type": "apiKey",
         "description": "AccessKey based authentication",
